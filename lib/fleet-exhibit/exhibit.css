@@ -49,7 +49,7 @@ dialog{color:var(--cream);background:#1b2c2b;border:1px solid #94a9946b;padding:
 @media(max-width:650px){.solo-controls button{min-height:36px;padding:5px 9px}}
 @media(max-width:410px){#stage:has(#alignment.solo-controls:not([hidden])) .weather{top:98px}}
 
-#seaDetail,#midwayDetail,#yorktownDetail,#landingDetail{color:#f1e8d3;background:#273737;border:0;border-radius:2px;height:31px;max-width:100%;font:500 12px/1.2 var(--sans);color-scheme:dark}#seaDetail[hidden],#midwayDetail[hidden],#yorktownDetail[hidden],#landingDetail[hidden]{display:none}
+#seaDetail,#midwayDetail,#landingDetail{color:#f1e8d3;background:#273737;border:0;border-radius:2px;height:31px;max-width:100%;font:500 12px/1.2 var(--sans);color-scheme:dark}#seaDetail[hidden],#midwayDetail[hidden],#landingDetail[hidden]{display:none}
 #landingDetail{border:1px solid #e0c4a16b;border-radius:5px;padding:0 5px}
 @media(max-width:560px){#seaDetail{font-size:11px}}
 /*end-watch-style*/
@@ -72,6 +72,17 @@ dialog{color:var(--cream);background:#1b2c2b;border:1px solid #94a9946b;padding:
 #partTravel{width:clamp(72px,9vw,128px);accent-color:var(--brass)}
 
 .dock a.card{text-decoration:none;color:inherit}
+
+.dock-sub{display:flex;align-items:center;gap:10px;margin-top:7px;padding:7px 2px 0;border-top:1px solid #b2beae26}
+.dock-sub[hidden]{display:none}
+.dock-sub-label{flex:0 0 auto;font-size:11px;letter-spacing:.06em;color:var(--brass);white-space:nowrap;opacity:.9}
+.dock-sub-items{flex:1 1 auto;min-width:0;gap:6px;padding:0 2px 5px}
+.dock-sub-items .card{flex:0 0 auto;min-width:112px;max-width:180px;flex-direction:row;padding:4px;gap:6px}
+.dock-sub-items .card img{width:44px;height:36px}
+.dock-sub-items .card span{font-size:11px}
+.dock-sub-items .card[disabled]{opacity:.42;cursor:default}
+.card[hidden]{display:none}
+.card.is-owner{border-color:#ddc78e99;background:#314036}
 
 @media (max-width: 650px) {
   main { grid-template-rows: auto minmax(0,1fr) auto; }
