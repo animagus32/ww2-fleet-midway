@@ -19,7 +19,7 @@
 | 中途岛五型舰载机 | 分开漆面、蒙布、舱盖和密封边。在原机翼及尾部网格上拆出方向舵和升降舵。保留五型各自的外形、识别标志及 TBD 的波纹。SBD 的镂孔板分段沿机翼贴合，打开后可见暗红内面和孔壁。 |
 | 海象、Ar 196 | 从本型尾面分出舵面，保留贴图和纹理坐标。两机各自保留蒙布、合金、座舱玻璃和密封边。 |
 
-舰艇和飞机亚型的照片索引随原项目保存。升降台行程、舵角、桨速及吊钩动作是为近景观察设定的动画值。甲板停机、小艇位置和光照同属展览编排。[中途岛逐项史料](../akagi/fleet-detail-refit/historical-review.md) · [丹麦海峡逐项史料](../denmark/README.md) · [LST-1 舰艏照片](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-l/lst1.htm)
+舰艇和飞机亚型的照片索引随原项目保存。升降台行程、舵角、桨速及吊钩动作是为近景观察设定的动画值。甲板停机、小艇位置和光照同属展览编排。[中途岛逐项史料](../akagi/fleet-detail-refit/historical-review.zh-CN.md) · [丹麦海峡逐项史料](../denmark/README.zh-CN.md) · [LST-1 舰艏照片](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-l/lst1.htm)
 
 ## 编辑与重建
 
