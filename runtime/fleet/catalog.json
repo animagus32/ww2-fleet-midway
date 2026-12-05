@@ -1,0 +1,198 @@
+{
+  "models": {
+    "ship": "runtime/fleet/ship.glb",
+    "park": "runtime/fleet/park.glb",
+    "crew": "runtime/fleet/crew.glb",
+    "lookout": "runtime/fleet/lookout.glb",
+    "sub": "runtime/fleet/sub.glb",
+    "haruna": "runtime/fleet/haruna.glb",
+    "wildcat": "runtime/fleet/wildcat.glb",
+    "dauntless": "runtime/fleet/dauntless.glb",
+    "zero": "runtime/fleet/zero.glb",
+    "val": "runtime/fleet/val.glb",
+    "arashi": "runtime/fleet/arashi.glb",
+    "nowaki": "runtime/fleet/nowaki.glb",
+    "northampton": "runtime/fleet/northampton.glb",
+    "hammann": "runtime/fleet/hammann.glb",
+    "devastator": "runtime/fleet/devastator.glb",
+    "watch": "runtime/fleet/watch.glb",
+    "portrait": "runtime/fleet/portrait.glb",
+    "portrait_distance": "runtime/fleet/exhibit/watch-distance.glb",
+    "watch_stations": "runtime/fleet/exhibit/watch-stations.glb",
+    "yorktown": "runtime/fleet/yorktown.glb",
+    "detail_ship": "runtime/fleet/detail_ship.glb",
+    "detail_haruna": "runtime/fleet/detail_haruna.glb",
+    "detail_arashi": "runtime/fleet/detail_arashi.glb",
+    "detail_nowaki": "runtime/fleet/detail_nowaki.glb",
+    "detail_northampton": "runtime/fleet/detail_northampton.glb",
+    "detail_hammann": "runtime/fleet/detail_hammann.glb",
+    "detail_sub": "runtime/fleet/detail_sub.glb",
+    "detail_yorktown": "runtime/fleet/detail_yorktown.glb",
+    "midway": "runtime/fleet/exhibit/midway-atoll.glb",
+    "lst1": "runtime/fleet/exhibit/landing_l_st1.glb"
+  },
+  "surfaceFinish": {
+    "ships": {
+      "ship": [
+        264,
+        46,
+        -9,
+        33
+      ],
+      "haruna": [
+        225,
+        34,
+        -9,
+        40
+      ],
+      "arashi": [
+        121,
+        13,
+        -5,
+        28
+      ],
+      "nowaki": [
+        121,
+        13,
+        -5,
+        28
+      ],
+      "northampton": [
+        186,
+        22,
+        -8,
+        40
+      ],
+      "hammann": [
+        109,
+        13,
+        -5,
+        28
+      ],
+      "sub": [
+        119,
+        16,
+        -6,
+        17
+      ],
+      "yorktown": [
+        255,
+        36,
+        -9,
+        43
+      ]
+    },
+    "kinds": {
+      "wood": [
+        "Hinoki ",
+        "Haruna | wood",
+        "Sub • damp teak",
+        "Timber • worn ash",
+        "CV5 Deck ",
+        "CV5 Wood"
+      ],
+      "mark": [
+        "Scuffed deck paint",
+        "Weathered red",
+        "CV5 Worn line"
+      ],
+      "funnel": [
+        "Funnel •",
+        "CV5 Smoke lip",
+        "CV5 Soot"
+      ],
+      "deck": [
+        "Fleet | non-skid",
+        "Haruna | linoleum",
+        "Sub • weather deck",
+        "Haruna | board joint",
+        "CV5 Weather deck"
+      ],
+      "steel": [
+        "Antifouling",
+        "Boot topping",
+        "Shell • streaked",
+        "Rolled plate",
+        "Hull grey",
+        "Pale steel",
+        "Shadow steel",
+        "Steel • weathered",
+        "Steel • recess",
+        "Haruna | bottom",
+        "Haruna | boot",
+        "Haruna | steel",
+        "Haruna | upperworks",
+        "Haruna | edge",
+        "Haruna | shadow",
+        "Fleet | blue-grey hull",
+        "Fleet | haze-grey",
+        "MS12 |",
+        "Sub • fairwater",
+        "Sub • casing paint",
+        "Sub • graphite shell",
+        "Sub • worn upper",
+        "Sub • lap joint",
+        "Sub • edge metal",
+        "Sub • mast steel",
+        "Wet casing",
+        "CV5 Plating",
+        "CV5 Shell patch",
+        "CV5 Boot",
+        "CV5 Bottom",
+        "CV5 Salt",
+        "CV5 Worn grey",
+        "CV5 Vertical blue",
+        "CV5 Upper haze",
+        "CV5 Shadow steel",
+        "CV5 Frame grey"
+      ]
+    },
+    "images": {
+      "ship": "runtime/fleet/exhibit/surfaceFinish-images-ship.webp",
+      "haruna": "runtime/fleet/exhibit/surfaceFinish-images-haruna.webp",
+      "arashi": "runtime/fleet/exhibit/surfaceFinish-images-arashi.webp",
+      "nowaki": "runtime/fleet/exhibit/surfaceFinish-images-nowaki.webp",
+      "northampton": "runtime/fleet/exhibit/surfaceFinish-images-northampton.webp",
+      "hammann": "runtime/fleet/exhibit/surfaceFinish-images-hammann.webp",
+      "sub": "runtime/fleet/exhibit/surfaceFinish-images-sub.webp",
+      "yorktown": "runtime/fleet/exhibit/surfaceFinish-images-yorktown.webp"
+    },
+    "grain": "runtime/fleet/exhibit/surfaceFinish-grain.png"
+  },
+  "airWear": "runtime/fleet/exhibit/airWear.png",
+  "maps": {
+    "windSea": "runtime/fleet/wind-sea.webp",
+    "sky": "runtime/fleet/sky.webp",
+    "ripples": "runtime/fleet/ripples.webp"
+  },
+  "shipWash": "runtime/fleet/exhibit/shipWash.png",
+  "breakerRibbons": "runtime/fleet/exhibit/breakerRibbons.png",
+  "airframeDetails": {
+    "wildcat": "runtime/fleet/exhibit/airframe-details/wildcat.glb",
+    "dauntless": "runtime/fleet/exhibit/airframe-details/dauntless.glb",
+    "zero": "runtime/fleet/exhibit/airframe-details/zero.glb",
+    "val": "runtime/fleet/exhibit/airframe-details/val.glb",
+    "devastator": "runtime/fleet/exhibit/airframe-details/devastator.glb",
+    "park": "runtime/fleet/exhibit/airframe-details/park.glb",
+    "yorktown": "runtime/fleet/exhibit/airframe-details/yorktown.glb"
+  },
+  "exhibitAdditions": {
+    "detail_yorktown": "runtime/fleet/exhibit/detail_yorktown_island.glb",
+    "midway": "runtime/fleet/exhibit/midway-reinforcement.glb"
+  },
+  "articulation": {
+    "arashi": "runtime/fleet/exhibit/articulation/arashi.glb",
+    "dauntless": "runtime/fleet/exhibit/articulation/dauntless.glb",
+    "devastator": "runtime/fleet/exhibit/articulation/devastator.glb",
+    "hammann": "runtime/fleet/exhibit/articulation/hammann.glb",
+    "haruna": "runtime/fleet/exhibit/articulation/haruna.glb",
+    "northampton": "runtime/fleet/exhibit/articulation/northampton.glb",
+    "nowaki": "runtime/fleet/exhibit/articulation/nowaki.glb",
+    "ship": "runtime/fleet/exhibit/articulation/ship.glb",
+    "sub": "runtime/fleet/exhibit/articulation/sub.glb",
+    "val": "runtime/fleet/exhibit/articulation/val.glb",
+    "wildcat": "runtime/fleet/exhibit/articulation/wildcat.glb",
+    "yorktown": "runtime/fleet/exhibit/articulation/yorktown.glb",
+    "zero": "runtime/fleet/exhibit/articulation/zero.glb"
+  }
+}
