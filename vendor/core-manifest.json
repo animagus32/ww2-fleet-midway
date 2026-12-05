@@ -1,0 +1,114 @@
+{
+  "core_repo": "ww2-fleet-core",
+  "core_version": "fe06dabf3a003ea4ee3be6486153f81fddaba246",
+  "files": {
+    "lib/exhibit-parts.mjs": {
+      "sha256": "98bc3fd27cbf87d10df45758712da512042c951400d819ccc571c2b13b721ca7",
+      "bytes": 5707
+    },
+    "lib/fleet-assets.mjs": {
+      "sha256": "090668fc3a6735d38c64c7ba64f3720c26b0ef50855d3d86fb88d5a97ee6263b",
+      "bytes": 5562
+    },
+    "lib/fleet-bow-spray.mjs": {
+      "sha256": "d6697f49b8795fa89d214e6cd6a4dfcb49f96dff4e710f79af223f3161ab68c2",
+      "bytes": 1778
+    },
+    "lib/fleet-damage.mjs": {
+      "sha256": "c2412c6266ea261025f36988078a15096288324a5a056e468fdc85d19cdd8984",
+      "bytes": 2204
+    },
+    "lib/fleet-exhibit/air_wear.js": {
+      "sha256": "e0f77c355b4a4a69cb0f8d3db7e7226767adb884305077ee952c8832904503f9",
+      "bytes": 8920
+    },
+    "lib/fleet-exhibit/exhaust.js": {
+      "sha256": "d39f646a8846034c07a3cf77e084a2fbd1174690fed6a6c3c90d7997d19107eb",
+      "bytes": 2329
+    },
+    "lib/fleet-exhibit/flag-layout.json": {
+      "sha256": "bba11a3d78a03beb496ed4e4171d9845a71022a625e3fe0be285840a85053e5a",
+      "bytes": 1539
+    },
+    "lib/fleet-exhibit/flag_wind.js": {
+      "sha256": "1d7448c5f6173c00d825c3c16ad6ee2f16f530d392a90b61afeaa6d326561b77",
+      "bytes": 8605
+    },
+    "lib/fleet-exhibit/model_pick.js": {
+      "sha256": "fc9c5e17b3ca404aae28fbc414cb6db32e112b153220c402182bea3287fc394d",
+      "bytes": 2472
+    },
+    "lib/fleet-exhibit/part-layer.js": {
+      "sha256": "39c50afafc6afa663d3c7c7dab110b6c961f3a21733076ca204f654031d33581",
+      "bytes": 2199
+    },
+    "lib/fleet-exhibit/sbd_badge.js": {
+      "sha256": "c03e80811003df12795e0feb1e02e4bff1873a49ccd46a81a4af31c51ea94e4e",
+      "bytes": 9405
+    },
+    "lib/fleet-exhibit/surface.js": {
+      "sha256": "b7f22a23c924a746779145f4028a477679b709763bd6ca9a7eb5421663206b11",
+      "bytes": 8991
+    },
+    "lib/fleet-gun-cues.mjs": {
+      "sha256": "b448c157497552970408814015cb0e65350639d3a29a3ba76731f00e22759604",
+      "bytes": 1915
+    },
+    "lib/fleet-models.mjs": {
+      "sha256": "bffba291c97d2b2aec4a2a2d5c9bcca60953f98bd1f920b865a785c05e68f920",
+      "bytes": 723
+    },
+    "lib/fleet-motion.mjs": {
+      "sha256": "4ffd8aa0ebc80296cf648ffdc3bfe5850b2fa09907a661d04ec51a6fa4f9dc8f",
+      "bytes": 12878
+    },
+    "lib/fleet-ocean.mjs": {
+      "sha256": "0fd44ab7fc4751baff5584d0813967870e238328e866915dd41f9b9a08cd9a9f",
+      "bytes": 30374
+    },
+    "lib/fleet-sound-bank.mjs": {
+      "sha256": "b8586e07004f35561da32da44f452550d79c1d222e08639f4a19f098cf2495f5",
+      "bytes": 7487
+    },
+    "lib/i18n/bind.js": {
+      "sha256": "6fc445d20aa88c21c39efc46f177c79bdec73df8260b68da2d0c2666d64e1123",
+      "bytes": 5805
+    },
+    "lib/i18n/en.mjs": {
+      "sha256": "615872e6b0adacb1a5980802b0769ccaedd1c6e03f0fd410a509bf2420f9f505",
+      "bytes": 109575
+    },
+    "lib/i18n/language.css": {
+      "sha256": "4c5f45e8df29c8a526ac971f68ba3015c0d04278ad70b06d25d0ab603e825a44",
+      "bytes": 598
+    },
+    "lib/i18n/page.mjs": {
+      "sha256": "3efd655ac2f0920f9d3386fe182bf4d069adc407f75273ad621dcd72423d887f",
+      "bytes": 100
+    },
+    "lib/i18n/translate.mjs": {
+      "sha256": "116d39d255bb501e6233e1b7f148a5a9d28952af2e6fe296ef9fbdcf93227236",
+      "bytes": 6128
+    },
+    "runtime/vendor/fleet-three.mjs": {
+      "sha256": "6b57e193d56191976114d608e3d0f41c04fe4ed59c513042e3b578d7cf19f6a6",
+      "bytes": 590372
+    },
+    "runtime/vendor/meshopt-decoder.mjs": {
+      "sha256": "f39b64a5add741456c683ef7c3f815a597aaa7c8128e74e959ca8b36055342a7",
+      "bytes": 22500
+    },
+    "runtime/vendor/meshoptimizer.LICENSE": {
+      "sha256": "e4a26033e3551fb2722888949fbb41e77aee628e8e8f04dcffeee301aa7e5634",
+      "bytes": 1079
+    },
+    "runtime/vendor/three.LICENSE": {
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "bytes": 1081
+    },
+    "tools/export_core.py": {
+      "sha256": "cd0ff2b74c6470e5470ebce47f01d6513c28c99bc33c0a3fd7b1651de85eb409",
+      "bytes": 5088
+    }
+  }
+}

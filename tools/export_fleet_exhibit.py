@@ -1,0 +1,53 @@
+"""Export the live fleet exhibit as a self-contained HTML with native ES modules."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+from tempfile import NamedTemporaryFile
+
+try:
+    from export_core import (ROOT, STATIC, embed_file, embed_manifest, inline_page_modules,
+                             module_map, script_json)
+except ImportError:  # imported as tools.export_fleet_exhibit
+    from tools.export_core import (ROOT, STATIC, embed_file, embed_manifest, inline_page_modules,
+                                   module_map, script_json)
+
+ENTRY = ROOT / "midway-fleet.html"
+
+
+def export(output):
+    output = output.resolve()
+    if output.is_relative_to(STATIC) or output == ENTRY:
+        raise ValueError("Choose an export path outside the runtime assets and the live page")
+
+    page = ENTRY.read_text().replace('<html ', '<html data-fleet-offline ', 1)
+    page = re.sub(r'<a\b[^>]*\bdata-online\b[^>]*>.*?</a>', "", page)
+    page = re.sub(r'(?:src|poster)="(runtime/fleet/[^"]+)"',
+                  lambda m: m[0].replace(m[1], embed_file(m[1], ROOT, STATIC)), page)
+    page = re.sub(r'<link rel="stylesheet" href="([^"]+)">',
+                  lambda m: "<style>\n" + (ROOT / m[1]).read_text() + "</style>", page)
+    scripts = []
+    for key in ("catalog", "exhibit"):
+        manifest = embed_manifest(json.loads((STATIC / f"{key}.json").read_text()), ROOT, STATIC)
+        scripts.append(f'<script type="application/json" id="fleet-{key}">{script_json(manifest)}</script>')
+    page = inline_page_modules(page, scripts, ROOT, entry_error="window.fleetEntryError")
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile("w", dir=output.parent, encoding="utf-8", delete=False) as temp:
+        pending = Path(temp.name)
+        try:
+            temp.write(page)
+            temp.flush()
+            pending.chmod(0o644)
+            os.replace(pending, output)
+        finally:
+            pending.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    target = parser.parse_args().output
+    export(target)
+    print(f"{target} ({target.stat().st_size / 1048576:.1f} MiB)")

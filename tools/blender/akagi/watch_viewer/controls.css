@@ -1,0 +1,29 @@
+#story{position:absolute;top:clamp(13px,2.5vh,26px);left:clamp(14px,2.6vw,48px);display:flex;align-items:center;gap:2px;padding:3px;background:#152727e8;border:1px solid #e0c4a16b;border-radius:5px;backdrop-filter:blur(8px)}
+#story[hidden],#story [hidden]{display:none}
+#story button,#chapter{background:transparent;border:0;border-radius:2px;color:#f2ebdf;font:500 12px/1.2 var(--sans);height:31px;padding:0 10px;cursor:pointer}
+#chapter{color:#ebd1a6;border-left:1px solid #c8ba9547;border-right:1px solid #c8ba9547;border-radius:0;color-scheme:dark}
+#chapter option{background:#213332;color:#f2ebdf}#story button:hover,#story button[aria-pressed=true]{background:#42514a}
+#story #playStory{background:#e8cea3;color:#322e26;min-width:47px}#chapter:focus-visible{outline:2px solid #ffdda3}
+@media(max-width:700px){#story{top:10px;left:10px;max-width:calc(100% - 20px)}#story button,#chapter{height:32px;padding:0 8px}#stage:has(#story:not([hidden])) .weather{top:55px;right:10px}}
+@media(max-width:330px){#story button,#chapter{padding:0 4px}}
+
+
+#voiceCaption{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);background:#0d1d21dc;border-radius:3px;padding:.36em .72em;color:#fff5e5;font:500 clamp(13px,1.3vw,17px)/1.4 var(--sans);white-space:nowrap}
+#voiceCaption[hidden]{display:none}
+@media(max-width:560px){#story{flex-wrap:wrap;max-width:calc(100% - 20px)}#story button,#chapter{font-size:11px;padding:0 6px}#voiceCaption{bottom:26%}}
+@media(max-width:355px){#stage:has(#story:not([hidden])) .weather{top:82px}}
+
+@media(max-width:700px){#story{flex-wrap:wrap}#stage:has(#story:not([hidden])) .weather{top:88px}}
+
+#alignment.solo-controls{display:flex;flex-direction:column;align-items:stretch;gap:2px}
+#alignment.solo-controls[hidden]{display:none}
+.solo-controls .solo-transport,.solo-controls .solo-views{display:flex;align-items:stretch;gap:2px}
+.solo-controls .solo-views{border-top:1px solid #d9c7a747;padding-top:2px}
+.solo-controls .solo-views button{flex:1 1 auto}
+.solo-controls #soloFlightMode{background:#e8cea3;color:#302b23}
+.solo-controls button:disabled{opacity:.48}
+@media(max-width:650px){.solo-controls button{min-height:36px;padding:5px 9px}}
+@media(max-width:410px){#stage:has(#alignment.solo-controls:not([hidden])) .weather{top:98px}}
+
+#seaDetail{color:#f1e8d3;background:#273737;border:0;border-radius:2px;height:31px;max-width:100%;font:500 12px/1.2 var(--sans);color-scheme:dark}#seaDetail[hidden]{display:none}
+@media(max-width:560px){#seaDetail{font-size:11px}}
