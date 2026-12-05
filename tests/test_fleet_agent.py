@@ -52,9 +52,20 @@ class FleetAgentTest(TestCase):
             try:
                 for page in ("/", *(f"/{name}" for name in sorted(serve.PAGES))):
                     self.assertEqual(requests.get(origin + page, timeout=3).status_code, 200)
-                catalog = requests.get(origin + "/runtime/fleet/catalog.json", timeout=3)
+                catalog = requests.get(origin + "/runtime/fleet/catalog.json",
+                                       headers={"Accept-Encoding": "gzip"}, timeout=3)
                 self.assertIn("detail_ship", catalog.json()["models"])
                 self.assertEqual(catalog.headers["Cache-Control"], "no-cache")
+                self.assertEqual(catalog.headers.get("Content-Encoding"), "gzip")
+                self.assertLess(int(catalog.headers["Content-Length"]), len(catalog.content))
+                self.assertIn("ETag", catalog.headers)
+                self.assertEqual(requests.get(origin + "/runtime/fleet/catalog.json",
+                                              headers={"If-None-Match": catalog.headers["ETag"]}, timeout=3).status_code, 304)
+                dauntless = requests.get(origin + "/runtime/fleet/dauntless.glb",
+                                         headers={"Accept-Encoding": "gzip"}, timeout=3)
+                self.assertEqual(dauntless.status_code, 200)
+                self.assertIsNone(dauntless.headers.get("Content-Encoding"))
+                self.assertIn("ETag", dauntless.headers)
                 self.assertEqual(requests.get(origin + "/tools/blender/akagi/akagi-1942.html", timeout=3).status_code, 404)
                 self.assertEqual(requests.get(origin + "/.env.example", timeout=3).status_code, 404)
                 self.assertEqual(requests.get(origin + "/", headers={"Host": "example.test"}, timeout=3).status_code, 403)
