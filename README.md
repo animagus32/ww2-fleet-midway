@@ -55,9 +55,19 @@ This runs the Python and Node.js tests and checks the working diff for whitespac
 
 The modelling notes record the archival basis, the reconstruction choices and the rebuild commands. The native Blender projects (`.blend`) are large and are not published with the repository; they can be rebuilt from the sources. Running the pages and exporting the offline exhibits uses the assets under `runtime/`.
 
+## Modelling notes
+
+| Document | English | 中文 |
+| --- | --- | --- |
+| Midway · Akagi modelling notes | [English](tools/blender/akagi/README.md) | [中文](tools/blender/akagi/README.zh-CN.md) |
+| Midway · carrier detail revisions | [English](tools/blender/akagi/carrier-reference-refit.md) | [中文](tools/blender/akagi/carrier-reference-refit.zh-CN.md) |
+| Midway · aircraft detail revisions | [English](tools/blender/akagi/aircraft-reference-refit.md) | [中文](tools/blender/akagi/aircraft-reference-refit.zh-CN.md) |
+| Midway · fleet detail and historical review | [English](tools/blender/akagi/fleet-detail-refit/historical-review.md) | [中文](tools/blender/akagi/fleet-detail-refit/historical-review.zh-CN.md) |
+| Articulation (moving parts) modelling notes | [English](tools/blender/articulation/README.md) | [中文](tools/blender/articulation/README.zh-CN.md) |
+
 ## Kernel snapshot
 
-This repository carries a snapshot of [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core): 1dfe90a53e50abfacf8feedac3eb2ece505462c5. The kernel files sit at **the same relative paths**, so module references and asset manifests need no rewriting.
+This repository carries a snapshot of [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core): 02bac758f1675c0d62cd7b0ba7029ab3e7454a1a. The kernel files sit at **the same relative paths**, so module references and asset manifests need no rewriting.
 
 - Snapshot manifest: [vendor/core-manifest.json](vendor/core-manifest.json) (per-file sha256)
 - Shared sea textures: `runtime/fleet/`; the third-party runtime and its licences: `runtime/vendor/`

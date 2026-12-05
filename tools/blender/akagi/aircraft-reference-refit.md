@@ -1,18 +1,20 @@
-# 中途岛舰载机外形校对
+# Midway Aircraft Detail Revisions
 
-这两处修订对应 1942 年 6 月的 A6M2 二一型和 SBD-3。单机展品、航母甲板停机及放飞后的飞机使用同一套外形依据。
+**English** | [中文](aircraft-reference-refit.zh-CN.md)
 
-### 零式二一型翼根
+These two revisions cover the A6M2 Model 21 and the SBD-3 of June 1942. The single-aircraft exhibit, the aircraft parked on the carrier decks and the aircraft after launch all use the same set of appearance references.
 
-J-Aircraft 收录的 Paul L’Heureux 绕拍里，后斜视能看到座舱下方的机身侧壁经过一条凹曲面接向主翼，黑色防滑带位于曲面外侧。左侧近照能辨出靠近后缘逐渐加宽的翼根整流蒙皮。原网格的翼上表面直接穿入机身，模型近景里形成硬折角。此次给左右翼根增加连续曲面，两边分别贴合已有的机身截面和翼型。照片为修复机，曲面的宽度、圆角和收尾位置按照片比例推定，色泽沿用展品。图库著作权属于摄影者，项目内的对照图取自本展览。[J-Aircraft 绕拍及摄影者说明](https://j-aircraft.com/walk/walkarou.htm) · [舱盖与翼根后斜视](https://j-aircraft.com/walk/other/pzerocan.jpg) · [翼根侧面近照](https://j-aircraft.com/walk/other/pzeroroot.jpg)
+### Zero Model 21 wing root
 
-### SBD-3 左翼空速管
+In the Paul L'Heureux walkaround published by J-Aircraft, the rear quarter view shows the fuselage side below the cockpit meeting the main wing through a concave surface, with the black non-slip strip outside that surface. The close-up from the left makes out the wing root fairing, which widens gradually toward the trailing edge. In the original mesh the upper surface of the wing ran straight into the fuselage, forming a hard crease in the model close-up. This round adds a continuous surface to the left and right wing roots, each side fitted to the existing fuselage section and airfoil. The photograph shows a repaired aircraft; the width, corner radius and closing position of the surface are inferred from the proportions in the photograph, and the colour follows the exhibit. The gallery remains the copyright of the photographer, and the comparison image in this project comes from this exhibit. [J-Aircraft walkaround and the photographer's note](https://j-aircraft.com/walk/walkarou.htm) · [Canopy and wing root from the rear quarter](https://j-aircraft.com/walk/other/pzerocan.jpg) · [Wing root, close-up from the side](https://j-aircraft.com/walk/other/pzeroroot.jpg)
 
-AirCorps 把道格拉斯原厂的翼型线总图编为 5091085。该组图覆盖 A-24/SBD 家族。AirCorps 另藏的 1943 年 2 月 22 日识别模型 CM-508 明确标注 USN SBD-3。公开样图的斜上、斜下视图用于复核外翼轮廓。NACA 报告图 17 的题注明确列出 SBD-1、-2、-3，照片从左翼下方拍到外翼前缘附近的弯颈形空速管。此次补上向下收窄的支座和朝机首伸出的细管，右侧保持原有翼形。支座弧度、伸出长度和金属反光按照片与现有机翼比例推定。[AirCorps A-24/SBD 馆藏](https://app.aircorpslibrary.com/aircraft/douglas-a-24-banshee-sbd-dauntless) · [原厂机翼图 5091085 索引](https://app.aircorpslibrary.com/drawing/viewer/5091085/a-24/sbd-dwg) · [CM-508 公开样图](https://aircorpslibrary.com/a-24-sbd-3-dauntless-silhouette-model-aaf-scout-bomber-identification/) · [NACA 报告图 17，PDF 第 70 页](https://ntrs.nasa.gov/api/citations/19930092599/downloads/19930092599.pdf#page=70)
+### SBD-3 port wing pitot tube
 
-### 重建与查看
+AirCorps files the Douglas factory airfoil master drawing as 5091085. The drawing set covers the A-24/SBD family. The identification model CM-508 of 22 February 1943 also held by AirCorps is clearly marked USN SBD-3. The public sample views from above and from below are used to check the outline of the outer wing. The caption of figure 17 in the NACA report lists SBD-1, -2 and -3 explicitly, and the photograph, taken from beneath the port wing, shows the bent-neck pitot tube near the leading edge of the outer wing. This round adds the bracket that narrows downwards and the thin tube extending towards the nose; the starboard side keeps the original wing shape. The curvature of the bracket, its reach and the metallic sheen are inferred from the photograph and the proportions of the existing wing. [AirCorps A-24/SBD collection](https://app.aircorpslibrary.com/aircraft/douglas-a-24-banshee-sbd-dauntless) · [Factory wing drawing 5091085 index](https://app.aircorpslibrary.com/drawing/viewer/5091085/a-24/sbd-dwg) · [CM-508 public sample views](https://aircorpslibrary.com/a-24-sbd-3-dauntless-silhouette-model-aaf-scout-bomber-identification/) · [NACA report, figure 17, page 70 of the PDF](https://ntrs.nasa.gov/api/citations/19930092599/downloads/19930092599.pdf#page=70)
 
-翼根写在 [airframe_detail.py](airframe_detail.py) 的 `zero` 中，空速管写在 [us_airframe_detail.py](us_airframe_detail.py) 的 `dauntless_wing` 中。运行完整五型机的生成器可一并恢复航母上的多机型实例。以下命令在仓库根目录运行，使用 Blender 5.3 及 gltfpack 0.24，先输出到临时目录。
+### Rebuild and viewing
+
+The wing root is written in the `zero` section of [airframe_detail.py](airframe_detail.py), and the pitot tube in the `dauntless_wing` section of [us_airframe_detail.py](us_airframe_detail.py). Running the generator for all five aircraft types also restores the mixed-type deck park instances on the carriers. The following commands run from the repository root, use Blender 5.3 and gltfpack 0.24, and write first to a temporary directory.
 
 ```sh
 air_work=$(mktemp -d)
@@ -24,10 +26,10 @@ for key in zero dauntless park yorktown; do
 done
 ```
 
-生成的四份压缩 GLB 对应 [网页飞机细节目录](../../../runtime/fleet/exhibit/airframe-details/)。其中 `park.glb` 包含赤城停机，`yorktown.glb` 包含约克城停机。飞机安装位置和可见性随各自机体变化。主展览原生工程（`fleet-detail-refit/midway-fleet.blend`） 保留飞行与甲板两种布置。活动件原生工程（`../articulation/midway-moving-parts.blend`） 的两架单机也包含这次更新的固定表面。该工程的完整重建方法见[活动件说明](../articulation/README.md#编辑与重建)。
+The four compressed GLB files produced correspond to the [web aircraft detail directory](../../../runtime/fleet/exhibit/airframe-details/). `park.glb` holds the Akagi deck park and `yorktown.glb` the Yorktown deck park. The mounting position and visibility of the aircraft follow their respective airframes. The main exhibit project (`fleet-detail-refit/midway-fleet.blend`) keeps both the flight and the deck arrangements. The two single aircraft in the moving-parts project (`../articulation/midway-moving-parts.blend`) also carry the fixed surfaces updated in this round. The complete rebuild method for that project is described in the [moving-parts notes](../articulation/README.md#editing-and-rebuilding).
 
-图板在展览的外形检查模式拍摄。两版分别从正面、侧面和上方检查整机，再拍局部。局部对照关闭海面，锁定灯光、螺旋桨与舵面。零式的正交机位看向网页坐标 `(0.10, -0.12, -0.60)`，视野高度 1.65 米。无畏的机位看向 `(2.12, 0.02, -5.22)`，视野高度 1 米。
+The plates are shot in the appearance-check mode of the exhibit. Both versions are checked whole from the front, from the side and from above, and then in close-up. The close-up comparisons switch the sea off and lock the lighting, the propeller and the control surfaces. The orthographic camera of the Zero looks at the web coordinates `(0.10, -0.12, -0.60)`, with a view height of 1.65 m. The Dauntless camera looks at `(2.12, 0.02, -5.22)`, with a view height of 1 m.
 
-舰队对决的默认布阵也已在三维跟拍中核对。红方三架零式均装上新版翼根，蓝方两架无畏均带有左翼空速管。
+The default deployment of the fleet duel has also been checked in the 3D follow camera. All three red Zeros carry the new wing root, and both blue Dauntless carry the port wing pitot tube.
 
-[在中途岛馆查看零式](../../../midway-fleet.html?ship=zero) · [在中途岛馆查看无畏](../../../midway-fleet.html?ship=dauntless) · [网页同机位局部对照图](aircraft-reference-comparison.jpg)
+[View the Zero in the Midway exhibit](../../../midway-fleet.html?ship=zero) · [View the Dauntless in the Midway exhibit](../../../midway-fleet.html?ship=dauntless) · [Web close-up comparison from the same camera position](aircraft-reference-comparison.jpg)

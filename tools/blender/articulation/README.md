@@ -1,31 +1,33 @@
-# 两馆舰机活动部件
+# Moving Parts of Ships and Aircraft in the Two Exhibits
 
-中途岛馆选择展品后，用「部件检查」靠近转轴，拖动行程，选回「部件检查」恢复该实例所在场景的动作。鹦鹉螺号默认在水下，点「水面观察」可查看水线、围壳和艏甲板。潜望镜的滑杆从伸出向收回移动。在沙岛展项先选「五月增援」，可以分别检查吊钩和小艇。丹麦海峡馆使用同样的部件选择和滑杆。启用系统「减少动态效果」时，两个展馆默认暂停。
+**English** | [中文](README.zh-CN.md)
 
-## 鹦鹉螺号
+After a visitor picks an exhibit in the Midway exhibit, "Inspect part" moves the camera close to the hinge; drag the travel slider and select "Inspect part" again to restore the action of the scene that instance belongs to. The Nautilus is submerged by default; click "Surface view" to inspect the waterline, the fairing and the foredeck. The periscope slider travels from extended to retracted. In the harbour exhibit, pick "May reinforcements" first to inspect the crane hook and the boats separately. The Denmark Strait exhibit uses the same part selection and the same slider. When the system "Reduce motion" is enabled, both exhibits start paused.
 
-两张 1942 年 4 月 15 日马雷岛原照约束了低艉甲板、艏部露出水面的高度、围壳长度和开口的相对位置。模型沿用既有围壳上缘的前后落差，补入瞭望孔的眉板、爬梯支脚、潜望镜头与固定套筒，并把艏外板连续接回圆壳。湿木的反光比外部漆板柔和，光学玻璃与套筒露出金属各用独立材质。色值、照片中看不见的艇底、艉舵剖面和轴架间距均为外观推定。水面和水下共享这套网格与部件，不同视图只改变观察环境、机位及艇体随浪姿态。两张原照已随单文件展览嵌入。[美国海军 19-N-29177](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/images/n20000/n29177c.htm) · [美国海军 19-N-29179](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/images/n20000/n29179c.htm)
+## Nautilus
 
-## 舰艇与飞机
+Two original photographs from Mare Island dated 15 April 1942 constrain the low afterdeck, the height of the bow above the water, the length of the fairing and the relative position of the openings. The model keeps the existing fore-and-aft drop of the upper edge of the fairing, adds the eyebrows of the lookouts, the feet of the ladders, the periscope heads and their fixed sleeves, and runs the outer bow plating back continuously into the round hull. Wet wood reflects more softly than the painted outer plating, and the optical glass and the exposed sleeve metal each use their own material. The colour values, the boat bottom that the photographs do not show, the section of the after rudder and the spacing of the shaft brackets are all appearance inferences. The surface view and the underwater view share this mesh and these parts; only the viewing environment, the camera position and the attitude of the hull in the waves change between them. The two originals are embedded with the single-file exhibit. [US Navy 19-N-29177](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/images/n20000/n29177c.htm) · [US Navy 19-N-29179](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/images/n20000/n29179c.htm)
 
-| 展项 | 建模与动作 |
+## Ships and Aircraft
+
+| Exhibit | Modelling and motion |
 | --- | --- |
-| 赤城、约克城 | 两舰都选用中部升降台，避开停机轮位。沿原有边框切出甲板，保留原木板、轮迹、涂色和纹理坐标。平台带底板和厚度，井壁及导轨固定在舰体。甲板放飞时平台回到齐平处。 |
-| 榛名、岚、野分、北安普敦、哈曼 | 以每艘展览网格的艉柱与船底截面放置固定支架、轴套、桨和活动舵。岚与野分沿用同级艉型。叶形、艉舵厚度、轴架位置和演示偏角按视觉间隙推定。 |
-| 胡德、威尔士亲王、欧根亲王、俾斯麦 | 保留各自的艉型、底漆、轴系和舵数。舵叶与转动轴心分开制作，固定轴承随舰体运动。回放中的舵角随展览航迹的航向变化。 |
-| LST-1、小鹰号与木质小艇 | LST-1 的左右门扇先绕各自门轴打开，再放下定长坡道；两扇门的内板、加强筋、门槛和坡道厚度可在艏部查看。小鹰号吊钩与绳长联动，两艘小艇按不同相位轻微升沉。五月增援与十二月 LST-1 分属独立场景。 |
-| 中途岛五型舰载机 | 分开漆面、蒙布、舱盖和密封边。在原机翼及尾部网格上拆出方向舵和升降舵。保留五型各自的外形、识别标志及 TBD 的波纹。SBD 的镂孔板分段沿机翼贴合，打开后可见暗红内面和孔壁。 |
-| 海象、Ar 196 | 从本型尾面分出舵面，保留贴图和纹理坐标。两机各自保留蒙布、合金、座舱玻璃和密封边。 |
+| Akagi, Yorktown | Both ships use the centre elevator, clear of the wheel-stopping positions. The deck is cut along the existing border, keeping the original planking, the tyre marks, the paint and the texture coordinates. The platform carries a floor and a thickness, and the well walls and rails are fixed to the hull. On a deck launch the platform returns flush. |
+| Haruna, Arashi, Nowaki, Northampton, Hammann | Fixed brackets, shaft bosses, propellers and moving rudders are placed from the sternpost and the hull section of each exhibit mesh. Arashi and Nowaki keep the stern shape of their class. The blade form, the thickness of the rudder, the positions of the shaft brackets and the demonstration angles are inferred from the visual clearances. |
+| Hood, Prince of Wales, Prinz Eugen, Bismarck | Each keeps its own stern shape, its bottom paint, its shafting and its number of rudders. The rudder blade and its turning axis are modelled separately, and the fixed bearing moves with the hull. In the replay the rudder angle follows the heading of the exhibit track. |
+| LST-1, the cutters and the wooden boats | The two doors of the LST-1 first swing open about their own hinges, then a fixed-length ramp is lowered; the inner plating, the stiffeners, the sills and the ramp thickness of both doors can be inspected at the bow. The cutter hook and the rope length are linked, and the two boats rise and fall slightly in different phases. The May reinforcements and the December LST-1 belong to separate scenes. |
+| The five Midway carrier types | Paint, fabric, canopies and sealing edges are separated. The ailerons and the elevators are cut out of the original wing and tail meshes. Each of the five keeps its own outline, its recognition markings and the corrugations of the TBD. The perforated panels of the SBD follow the wing when they are opened, revealing a dark red inner face and the walls of the holes. |
+| Walrus, Ar 196 | The control surfaces are split from the tail surfaces of their own type, keeping the textures and the texture coordinates. Both aircraft keep their own fabric, alloy, canopy glass and sealing edges. |
 
-舰艇和飞机亚型的照片索引随原项目保存。升降台行程、舵角、桨速及吊钩动作是为近景观察设定的动画值。甲板停机、小艇位置和光照同属展览编排。[中途岛逐项史料](../akagi/fleet-detail-refit/historical-review.md) · [丹麦海峡逐项史料](../denmark/README.md) · [LST-1 舰艏照片](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-l/lst1.htm)
+The photo index of the ship and aircraft subtypes is kept with the original project. The elevator travel, the rudder angles, the propeller speeds and the crane hook motion are animation values set for close inspection. The deck wheel stops, the boat positions and the lighting belong to the exhibit staging. [Midway item-by-item historical record](../akagi/fleet-detail-refit/historical-review.md) ([中文](../akagi/fleet-detail-refit/historical-review.zh-CN.md)) · [Denmark Strait item-by-item historical record](../denmark/README.md) ([中文](../denmark/README.zh-CN.md)) · [LST-1 bow photographs](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-l/lst1.htm)
 
-## 编辑与重建
+## Editing and rebuilding
 
-- 中途岛活动件工程（`midway-moving-parts.blend`） 按展项分场景。固定参考外壳与可选中的活动几何都在场景中。选择「sub」即可编辑鹦鹉螺号的独立舵叶、桨、镜筒与镜头。第 1 至 145 帧可预览。网页的停机、人员与环境仍由展览装配。
-- 沙岛与登陆舰工程（`harbour-exhibits.blend`） 含五月增援和十二月 LST-1。LST-1 保存了双门、坡道的分段关键帧及三个相机。
-- 丹麦海峡工程（`../denmark/denmark-fleet.blend`） 包含四舰两机。各自的舵轴、贴图和预览关键帧都可编辑。
+- The Midway moving parts project (`midway-moving-parts.blend`) is split into scenes per exhibit. Both the fixed reference shells and the selectable moving geometry are in the scenes. Selecting "sub" opens the separate rudder blade, propeller, periscope tube and lens of the Nautilus for editing. Frames 1 to 145 can be previewed. The wheel stops, the crew and the environment of the web page still come from the exhibit assembly.
+- The harbour and landing ship project (`harbour-exhibits.blend`) holds the May reinforcements and the December LST-1. The LST-1 keeps segmented keyframes for the two doors and the ramp, plus three cameras.
+- The Denmark Strait project (`../denmark/denmark-fleet.blend`) contains the four ships and the two aircraft. The rudder axes, the textures and the preview keyframes of each can be edited.
 
-在仓库根目录运行。使用 Blender 5.3、Node 和 gltfpack 0.24。下例从 PATH 取得 gltfpack 的绝对路径。
+Run from the repository root. Uses Blender 5.3, Node and gltfpack 0.24. The example below takes the absolute path of gltfpack from PATH.
 
 ```sh
 rtk blender -b --factory-startup --python-exit-code 1 -P tools/blender/articulation/build.py -- "$(command -v gltfpack)"
@@ -36,74 +38,74 @@ rtk make check
 rtk make exhibits
 ```
 
-中途岛的重建输入为仓库原有的标准比例 GLB 和机体细节层。读取器解码索引、米制坐标、分裂法线、原纹理和 UV。Blender 生成固定边缘、活动几何及原三角面的替换清单。发布层使用 `-kn -km -ke` 保留命名节点、材质和自定义属性；浏览器组装模板时核对原始面数，再替换对应索引。丹麦海峡直接从各舰机源网格导出。尺寸单位为米，活动轴在 GLB 中采用 Y 向上约定。[中途岛重建脚本](build.py) · [丹麦尾面拆分](../denmark/hinges.py) · [网页姿态求值](../../../lib/exhibit-parts.mjs)
+The Midway rebuild takes the standard-scale GLB already in the repository and the airframe detail layer as its input. The reader decodes the indices, the metric coordinates, the split normals, the original textures and the UVs. Blender generates the fixed edges, the moving geometry and the replacement list for the original triangles. The publishing layer uses `-kn -km -ke` to keep the named nodes, the materials and the custom properties; the browser checks the original face count when it assembles the template and then replaces the matching indices. The Denmark Strait models are exported directly from each ship and aircraft source mesh. The dimensions are in metres, and the moving axes follow the Y-up convention in the GLB. [Midway rebuild script](build.py) · [Denmark stern surface split](../denmark/hinges.py) · [Web page attitude evaluation](../../../lib/exhibit-parts.mjs)
 
-## 对照图
+## Comparison plates
 
-每份图板包含修改前后的正视、侧视、俯视和部件近景，并附网页滑杆在 0%、50%、100% 的行程画面。近景前后使用相同的机位、光照与背景。鹦鹉螺的旧模型也放在同一水面环境下取景，以便直接对照外形。
+Each plate carries front, side and top views and close-ups of the parts before and after the change, plus frames of the web slider at 0%, 50% and 100% of the travel. The close-ups before and after use the same camera position, the same lighting and the same background. The old model of the Nautilus is also framed in the same surface environment so that the outlines can be compared directly.
 
-| 类别 | 图板 |
+| Category | Plate |
 | --- | --- |
-| 鹦鹉螺号 | [水面侧影、围壳与水下艉部](../../../runtime/fleet/exhibit/nautilus-comparison.jpg) · [艇体及五组动作](comparisons/sub.jpg) |
-| 中途岛航母 | [赤城](comparisons/ship.jpg) · [约克城](comparisons/yorktown.jpg) |
-| 中途岛其余水面舰 | [榛名](comparisons/haruna.jpg) · [岚](comparisons/arashi.jpg) · [野分](comparisons/nowaki.jpg) · [北安普敦](comparisons/northampton.jpg) · [哈曼](comparisons/hammann.jpg) |
-| 丹麦海峡舰艇 | [胡德](comparisons/hood.jpg) · [威尔士亲王](comparisons/wales.jpg) · [欧根亲王](comparisons/eugen.jpg) · [俾斯麦](comparisons/bismarck.jpg) |
-| 增援与登陆舰 | [小鹰号与近岸小艇](comparisons/midway.jpg) · [LST-1](comparisons/lst1.jpg) |
-| 中途岛飞机 | [F4F-4](comparisons/wildcat.jpg) · [A6M2](comparisons/zero.jpg) · [D3A1](comparisons/val.jpg) · [SBD-3](comparisons/dauntless.jpg) · [TBD-1](comparisons/devastator.jpg) |
-| 丹麦海峡飞机 | [海象](comparisons/walrus.jpg) · [Ar 196](comparisons/arado.jpg) |
+| Nautilus | [Surface profile, fairing and underwater stern](../../../runtime/fleet/exhibit/nautilus-comparison.jpg) · [Hull and five sets of motion](comparisons/sub.jpg) |
+| Midway carriers | [Akagi](comparisons/ship.jpg) · [Yorktown](comparisons/yorktown.jpg) |
+| The other Midway surface ships | [Haruna](comparisons/haruna.jpg) · [Arashi](comparisons/arashi.jpg) · [Nowaki](comparisons/nowaki.jpg) · [Northampton](comparisons/northampton.jpg) · [Hammann](comparisons/hammann.jpg) |
+| Denmark Strait ships | [Hood](comparisons/hood.jpg) · [Prince of Wales](comparisons/wales.jpg) · [Prinz Eugen](comparisons/eugen.jpg) · [Bismarck](comparisons/bismarck.jpg) |
+| Reinforcements and landing ships | [Cutters and the inshore boats](comparisons/midway.jpg) · [LST-1](comparisons/lst1.jpg) |
+| Midway aircraft | [F4F-4](comparisons/wildcat.jpg) · [A6M2](comparisons/zero.jpg) · [D3A1](comparisons/val.jpg) · [SBD-3](comparisons/dauntless.jpg) · [TBD-1](comparisons/devastator.jpg) |
+| Denmark Strait aircraft | [Walrus](comparisons/walrus.jpg) · [Ar 196](comparisons/arado.jpg) |
 
-## 验证记录
+## Verification record
 
-在 Chrome 的 1100 × 740 桌面视口与 390 × 844 触屏模拟视口中切换了 21 个展项。逐项选取 39 组部件，检查滑杆两端和中点。潜艇双视图保留播放、暂停和声音开关。中途岛对局完成后，从第 8 秒回到第 3 秒，再回到第 8 秒，实例部件位置与四元数一致。丹麦回放在第 11.5 分钟暂停，调整倍速并跳转到第 2 分钟后返回，也得到相同姿态。
+Twenty-one exhibits were switched through in a 1100 × 740 desktop viewport and a 390 × 844 emulated touch viewport in Chrome. Thirty-nine groups of parts were picked one by one, and the two ends and the midpoint of the slider were checked. The submarine view keeps its play, pause and sound switches. After a Midway match had finished, it was stepped from second 8 back to second 3 and again to second 8, and the positions and the quaternions of the instance parts matched. The Denmark replay was paused at minute 11.5, the speed was changed and it was jumped to minute 2 and returned, and the same poses resulted.
 
-三个原生工程均重新打开并推进时间线。对鹦鹉螺及五艘中途岛水面舰的桨和舵，在原生时间线取 73 个姿态，用网格相交检查逐次核对桨叶、舵叶与固定船底。三份离线 HTML 在 Chrome 断网模式下通过本地文件打开，部件可以操作，两份丹麦页面互链可通行。中途岛资料页的 10 张图片、19 段音频，丹麦馆的 12 张资料图片、两段展览音频均已解码。项目测试通过 6 项 Python 测试与 79 项 Node 测试。
+All three native projects were reopened and the timeline advanced. For the propellers and rudders of the Nautilus and of the five Midway surface ships, 73 poses were taken on the native timeline, and the propeller blades, the rudder blades and the fixed hull bottom were checked one by one with a mesh intersection test. Three offline HTML files were opened from local files in Chrome in offline mode, the parts could be operated, and the two Denmark pages could link to each other. The 10 images and 19 audio clips of the Midway information page, and the 12 information images and two exhibit audio clips of the Denmark exhibit, were all decoded. The project tests passed with 6 Python tests and 79 Node tests.
 
-### 同设备加载和帧耗
+### Load time and frame cost on the same machine
 
-Apple M5，Chrome 桌面版，Metal，1100 × 740，像素比 1。两个版本使用本机 HTTP 静态服务、相同展品机位与视角。每次用新的浏览器上下文打开页面，轮换版本顺序。加载时间从导航开始计到展品可用。帧耗包含绘制和 WebGL 单像素同步读回；预热 4 帧，取随后 12 帧的中位数，再取三次测量的中位数。数值会随浏览器缓存、着色器编译和系统负载波动。手机交互采用触屏模拟，表中计时均来自桌面。
+Apple M5, Chrome desktop, Metal, 1100 × 740, pixel ratio 1. Both versions use the local HTTP static server, the same exhibit camera positions and the same angles. Each time the page was opened in a fresh browser context and the order of the versions was rotated. The load time is counted from the navigation to the moment the exhibit is usable. The frame cost includes the draw and a WebGL single-pixel synchronous readback; 4 frames are warmed up, the median of the next 12 frames is taken, and then the median of three measurements is taken. The figures fluctuate with the browser cache, the shader compilation and the system load. The phone interaction uses touch emulation, and all the timings in the table come from the desktop.
 
-| 展项 | 加载前 / 后（ms） | 帧耗前 / 后（ms） |
+| Exhibit | Load before / after (ms) | Frame cost before / after (ms) |
 | --- | ---: | ---: |
-| 鹦鹉螺 | 394 / 430 | 1.55 / 2.25 |
-| 赤城 | 1933 / 1959 | 6.70 / 12.75 |
-| 约克城 | 1434 / 1386 | 7.85 / 7.10 |
-| 榛名 | 821 / 853 | 3.75 / 3.70 |
-| 岚 | 728 / 771 | 4.25 / 3.20 |
-| 野分 | 758 / 737 | 2.60 / 2.65 |
-| 北安普敦 | 743 / 744 | 3.00 / 2.80 |
-| 哈曼 | 731 / 715 | 2.70 / 2.65 |
+| Nautilus | 394 / 430 | 1.55 / 2.25 |
+| Akagi | 1933 / 1959 | 6.70 / 12.75 |
+| Yorktown | 1434 / 1386 | 7.85 / 7.10 |
+| Haruna | 821 / 853 | 3.75 / 3.70 |
+| Arashi | 728 / 771 | 4.25 / 3.20 |
+| Nowaki | 758 / 737 | 2.60 / 2.65 |
+| Northampton | 743 / 744 | 3.00 / 2.80 |
+| Hammann | 731 / 715 | 2.70 / 2.65 |
 | LST-1 | 354 / 297 | 3.25 / 3.15 |
-| 沙岛五月增援 | 812 / 813 | 2.40 / 2.85 |
+| Harbour, May reinforcements | 812 / 813 | 2.40 / 2.85 |
 | F4F-4 | 395 / 362 | 3.50 / 2.15 |
 | A6M2 | 349 / 360 | 1.85 / 1.85 |
 | D3A1 | 381 / 383 | 3.25 / 3.65 |
 | SBD-3 | 384 / 358 | 1.90 / 2.00 |
 | TBD-1 | 386 / 385 | 2.00 / 2.20 |
-| 胡德 | 169 / 170 | 3.20 / 3.35 |
-| 威尔士亲王 | 246 / 242 | 7.15 / 6.85 |
-| 欧根亲王 | 215 / 256 | 6.50 / 6.05 |
-| 俾斯麦 | 209 / 221 | 6.65 / 6.70 |
+| Hood | 169 / 170 | 3.20 / 3.35 |
+| Prince of Wales | 246 / 242 | 7.15 / 6.85 |
+| Prinz Eugen | 215 / 256 | 6.50 / 6.05 |
+| Bismarck | 209 / 221 | 6.65 / 6.70 |
 | Ar 196 | 157 / 169 | 3.45 / 4.80 |
-| 海象 | 177 / 176 | 3.50 / 3.50 |
+| Walrus | 177 / 176 | 3.50 / 3.50 |
 
-赤城编队的三轮计时波动最大。单独重复五轮、交替先后顺序后，修改前后加载中位数为 2034 / 2148 ms，同步帧耗中位数为 6.75 / 7.40 ms。同机位的绘制调用从 364 增至 406。上表保留了首次三轮结果。
+The Akagi task force showed the largest spread over the three rounds. Repeated on its own for five rounds with the order alternated, the median load before and after the change was 2034 / 2148 ms and the median synchronous frame cost was 6.75 / 7.40 ms. The draw calls at the same camera position rose from 364 to 406. The table above keeps the results of the first three rounds.
 
-### 赤城编队帧耗复测
+### Akagi task force frame cost retest
 
-本次以已有甲板精修和活动升降台的版本为基线。两版均使用黄昏光照，沿用上次机位，瞄准赤城局部坐标 `(0, 4, 0)`，镜头相对该点的世界坐标偏移为 `(167.04, 52.2, 234.9)`，垂直视场角 36°。Apple M5，Chrome 158，Metal，桌面视口 1100 × 740，像素比 1。等精修件加载完成后交替顺序测六轮，每轮预热 24 帧，再取 48 帧的中位数，表中列出六轮中位数。航行从第 0 秒按 1/30 秒步长推进，镜头随舰，计时包含姿态更新、阴影重绘、渲染与单像素同步读回。暂停时固定机位重复绘制。
+This run took the version with the existing deck refinements and the moving elevator as the baseline. Both versions use the dusk lighting and keep the camera position of the previous run, aiming at the Akagi local coordinate `(0, 4, 0)`, with the camera offset from that point by the world coordinates `(167.04, 52.2, 234.9)` and a vertical field of view of 36°. Apple M5, Chrome 158, Metal, desktop viewport 1100 × 740, pixel ratio 1. After the refined parts had finished loading, six rounds were measured with the order alternated; each round warms up 24 frames and then takes the median of 48 frames, and the table lists the median of the six rounds. The sailing advances from second 0 in steps of 1/30 second with the camera following the ship, and the timing covers the attitude update, the shadow redraw, the render and the single-pixel synchronous readback. When paused, the same camera position is redrawn repeatedly.
 
-| 同机位指标 | 优化前 | 优化后 | 降幅 |
+| Metric at the same camera position | Before | After | Reduction |
 | --- | ---: | ---: | ---: |
-| 航行帧耗 | 7.55 ms | 6.43 ms | 14.9% |
-| 暂停帧耗 | 6.28 ms | 5.23 ms | 16.7% |
-| 暂停时主画面绘制调用 | 414 | 355 | 14.3% |
-| 暂停时主画面三角形 | 4,003,599 | 1,950,245 | 51.3% |
+| Sailing frame cost | 7.55 ms | 6.43 ms | 14.9% |
+| Paused frame cost | 6.28 ms | 5.23 ms | 16.7% |
+| Draw calls in the main view while paused | 414 | 355 | 14.3% |
+| Triangles in the main view while paused | 4,003,599 | 1,950,245 | 51.3% |
 
-在这个机位，四舰分别用一个网格绘制本舰的远景值更班身体与岗位器材，人脸按材质批量绘制，信号员的手臂继续单独活动。镜头拉近时按屏幕像素恢复原网格，拉远时使用较低的切换阈值，避免人物在临界距离反复切换。海面和天空利用已绘舰体的深度跳过被遮住的像素。两份远景 GLB 合计约 396 KiB。首次打开至展品可用的本机中位数为 1932 / 1931 ms。
+At this camera position the four ships each draw the distant watchstanders of their own ship and their station equipment with a single mesh, the faces are drawn in batches by material, and the arms of the signalmen keep moving on their own. When the camera comes closer the original meshes are restored by screen pixel count, and when it pulls back a lower switch threshold is used, so that the figures do not switch back and forth at the critical distance. The sea and the sky skip the pixels that are hidden by the already drawn hulls, using their depth. The two distant-view GLB files total about 396 KiB. The median local time from the first opening to the exhibit being usable was 1932 / 1931 ms.
 
-同机位核对了木纹、甲板轮迹、升降台边框与井壁。手动滑杆在 0%、50%、100% 和复位时，两版升降台节点的位置逐项相同。自动演示在 0、6.8、13、26.2 秒也得到相同位置，总行程 3.25 米。三张升降台近景中，覆盖升降台和周围甲板的中央 840 × 440 像素区域逐像素一致。[编队全景与升降台行程对照](comparisons/akagi-frame.jpg)
+At the same camera position the wood grain, the deck tyre marks, the elevator border and the well walls were checked. With the manual slider at 0%, 50%, 100% and on reset, the positions of the elevator nodes of the two versions matched item by item. The automatic demonstration gave the same positions at 0, 6.8, 13 and 26.2 seconds, over a total travel of 3.25 metres. In the three elevator close-ups, the central 840 × 440 pixel area that covers the elevator and the surrounding deck is identical pixel by pixel. [Task force panorama and elevator travel comparison](comparisons/akagi-frame.jpg)
 
-从仓库根目录运行以下命令可重建远景网格。复测脚本需要 Node 可加载 Playwright，且本机已安装 Chrome。两个地址分别指向优化前后的展馆目录，由本机 HTTP 服务提供。[同机位复测脚本](../../../tools/benchmark_akagi.cjs)
+Running the following commands from the repository root rebuilds the distant-view meshes. The retest script needs a Node that can load Playwright and a local Chrome installation. The two addresses point at the exhibit directories before and after the optimisation, served by the local HTTP server. [Same-camera retest script](../../../tools/benchmark_akagi.cjs)
 
 ```sh
 python3 tools/blender/akagi/watch_distance.py runtime/fleet --gltfpack /path/to/gltfpack
