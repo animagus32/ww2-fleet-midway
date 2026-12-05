@@ -65,9 +65,10 @@ The modelling notes record the archival basis, the reconstruction choices and th
 | Midway · fleet detail and historical review | [English](tools/blender/akagi/fleet-detail-refit/historical-review.md) | [中文](tools/blender/akagi/fleet-detail-refit/historical-review.zh-CN.md) |
 | Articulation (moving parts) modelling notes | [English](tools/blender/articulation/README.md) | [中文](tools/blender/articulation/README.zh-CN.md) |
 
+
 ## Kernel snapshot
 
-This repository carries a snapshot of [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core): 8f10cd76c61aed614406bfda340ab34963858cb8. The kernel files sit at **the same relative paths**, so module references and asset manifests need no rewriting.
+This repository carries a snapshot of [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core): 958db764ff2e046cc35088f19f5c0f91661795fa. The kernel files sit at **the same relative paths**, so module references and asset manifests need no rewriting.
 
 - Snapshot manifest: [vendor/core-manifest.json](vendor/core-manifest.json) (per-file sha256)
 - Shared sea textures: `runtime/fleet/`; the third-party runtime and its licences: `runtime/vendor/`

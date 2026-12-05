@@ -1,6 +1,6 @@
 {
   "core_repo": "ww2-fleet-core",
-  "core_version": "8f10cd76c61aed614406bfda340ab34963858cb8",
+  "core_version": "958db764ff2e046cc35088f19f5c0f91661795fa",
   "files": {
     "lib/exhibit-parts.mjs": {
       "sha256": "98bc3fd27cbf87d10df45758712da512042c951400d819ccc571c2b13b721ca7",

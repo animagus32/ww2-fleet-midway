@@ -65,9 +65,10 @@ make check
 | 中途岛 · 舰队细节与史料复核 | [English](tools/blender/akagi/fleet-detail-refit/historical-review.md) | [中文](tools/blender/akagi/fleet-detail-refit/historical-review.zh-CN.md) |
 | 活动件（可动部位）建模说明 | [English](tools/blender/articulation/README.md) | [中文](tools/blender/articulation/README.zh-CN.md) |
 
+
 ## 内核快照
 
-本仓库携带 [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core) 的内核快照：8f10cd76c61aed614406bfda340ab34963858cb8。内核文件按**相同相对路径**存放，因此模块引用与资源清单无需改写。
+本仓库携带 [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core) 的内核快照：958db764ff2e046cc35088f19f5c0f91661795fa。内核文件按**相同相对路径**存放，因此模块引用与资源清单无需改写。
 
 - 快照清单：[vendor/core-manifest.json](vendor/core-manifest.json)（逐文件 sha256）
 - 共享海面贴图：`runtime/fleet/`；第三方运行库与其许可证：`runtime/vendor/`
