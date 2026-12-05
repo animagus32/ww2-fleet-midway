@@ -11,7 +11,7 @@ import fleet_agent
 ROOT = Path(__file__).resolve().parent
 DEFAULT_PORT = 8023
 MAX_REQUEST_BYTES = 32_768
-PAGES = {'fleet.html', 'midway-fleet.html'}
+PAGES = {'midway-fleet.html', 'fleet.html'}
 
 
 class FleetHandler(SimpleHTTPRequestHandler):
