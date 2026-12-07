@@ -1,5 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {english} from '../lib/i18n/translate.mjs';
 import {defaultLayout, place, startGame, stepGame, snapshot, applyDecisions, displayedHp, LIMIT} from '../lib/fleet-game.mjs';
 import {FleetAI} from '../lib/fleet-ai.mjs';
 import {shipDamageAt, SHIP_SINK_TIME} from '../lib/fleet-damage.mjs';
@@ -427,4 +431,27 @@ test('a pass recovers without releasing when its target leaves the board', async
     assert.equal(plane.phase,'recover');
     tick(g,30);
     assert.ok(!g.hits.some(h=>h.from===plane.id && h.to===target.id));
+});
+
+test('fleet.html uses immersive title and war-room structure with unique ids and complete English i18n', () => {
+    const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+    const html = fs.readFileSync(path.join(root, 'fleet.html'), 'utf8');
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+    const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+    assert.deepEqual(duplicates, [], 'fleet.html must not contain duplicate ids');
+    for (const id of [
+        'fleet-shell', 'title-overlay', 'command-shell', 'enter-command', 'quick-start',
+        'back-to-title', 'flagship-cards', 'drawer-toggle', 'command-drawer', 'field',
+        'scoreboard', 'rules'
+    ]) {
+        assert.ok(html.includes(`id="${id}"`), `fleet.html should carry #${id}`);
+    }
+    for (const text of [
+        '进入指挥室 →', '直接开战', '← 封面', '收起编成', '选择美方旗舰',
+        '指挥模式', '航母 · 甲板放飞', '重巡 · 东侧进场', '每方 9 个单位',
+        '5 分钟决胜', '赤城舰队 vs 约克城舰队', '赤城舰队 vs 北安普敦舰队'
+    ]) {
+        const translated = english(text);
+        assert.ok(!/\p{Script=Han}/u.test(translated), `Untranslated Han in "${text}" -> "${translated}"`);
+    }
 });
