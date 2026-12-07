@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142527"><title>中途岛舰队 · 八舰三维展览</title>
+<link rel="stylesheet" href="lib/fleet-exhibit/exhibit.css">
+<script>
+(() => {
+  if (location.protocol === 'file:' && !document.documentElement.hasAttribute('data-fleet-offline')) {
+    const exhibit = new URL('dist/midway-fleet.html', location.href);
+    exhibit.search = location.search;
+    exhibit.hash = location.hash;
+    location.replace(exhibit.href);
+    return;
+  }
+  const get = id => document.getElementById(id);
+  const loading = '正在加载三维展览…';
+  const unavailable = '三维展览加载失败。请刷新，或用系统浏览器打开离线文件。';
+  window.fleetEntryError = error => {
+    const stage = get('stage');
+    if (stage && !stage.dataset.entryReady) {
+      stage.dataset.entryFailed = 'true';
+      stage.dataset.active = 'poster';
+      stage.classList.add('fallback');
+      const status = get('status');
+      if (status) status.textContent = unavailable;
+    }
+    if (error) console.error(error);
+  };
+  window.addEventListener('error', event => {
+    if (event.target instanceof HTMLScriptElement && event.target.type === 'module') window.fleetEntryError(event.error);
+  }, true);
+  document.addEventListener('click', event => {
+    const button = event.target?.closest?.('#enterModel, #showWallpaper, #dock button[data-view]');
+    const stage = get('stage');
+    if (!button || !stage || stage.dataset.entryReady) return;
+    const model = get('modelView');
+    const opening = button.id !== 'showWallpaper';
+    stage.dataset.pendingView = opening ? (button.dataset.view || '') : 'wallpaper';
+    if (!model) {
+      get('enterModel').textContent = loading;
+      return;
+    }
+    get('wallpaper').hidden = opening;
+    model.hidden = !opening;
+    get('showWallpaper').hidden = !opening;
+    const thumbnail = button.querySelector('img');
+    const poster = get('poster');
+    const status = get('status');
+    if (opening && thumbnail && poster) poster.src = thumbnail.src;
+    if (status) status.textContent = stage.dataset.entryFailed ? unavailable : loading;
+  }, true);
+})();
+</script><link rel="stylesheet" href="lib/i18n/language.css">
+    <script type="module" src="lib/i18n/page.mjs"></script>
+</head><body><main>
+<header><div class="brand"><svg aria-hidden="true" class="brand-mark" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="currentColor" opacity=".55"/><path d="M8 25l7-3 3-6h13l4 4-5 2-3 5H13zM11 31h20M23 10v6m-4-3h8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><div class="identity"><b class="brand-name">中途岛舰队</b><span class="roman">MIDWAY</span></div><span class="history">1942 年 6 月 · 中途岛</span></div><div class="head-actions"><button type="button" class="language-switch" data-language-switch lang="en" aria-label="Switch to English" hidden>English</button><a class="topbtn" data-online href="fleet.html">舰队对决</a><button id="showWallpaper" type="button" class="topbtn" hidden>壁纸</button><button id="info" class="topbtn">模型资料</button><button id="full" class="topbtn" title="切换全屏" aria-label="切换全屏"><svg class="icon"><use href="#expand"/></svg></button></div></header>
+<section id="stage" aria-label="壁纸与三维模型">
+<div id="wallpaper" class="wallpaper">
+  <img src="runtime/fleet/akagi-cover.webp" alt="黄昏海面上的赤城号与远处的护航舰" fetchpriority="high">
+  <div class="wallpaper-actions"><button id="enterModel" type="button" class="topbtn">浏览三维模型</button></div>
+</div>
+<div id="modelView" hidden><img id="poster" alt="" src="runtime/fleet/exhibit/yorktown.jpg"><canvas id="viewport" tabindex="0" aria-label="三维模型。拖动旋转，滚轮缩放。键盘方向键旋转，加减号缩放。"></canvas><!--watch-controls--><div id="story" role="group" aria-label="海上场景播放" hidden>
+  <button id="playStory" type="button" aria-label="播放海上场景">播放</button>
+  <select id="chapter" aria-label="选择剧情段落">
+    <option value="0">编队航行</option><option value="1">空袭警报</option>
+    <option value="2">甲板损管</option><option value="3">重新集结</option>
+  </select>
+  <button id="crewClose" type="button" aria-pressed="false">甲板岗位</button>
+  <button id="fleetWide" type="button" aria-pressed="false">编队全景</button>
+  <button id="subMedium" type="button" hidden aria-pressed="false">水面观察</button>
+  <button id="sternDrive" type="button" hidden aria-pressed="false">艇艉双桨</button>
+  <select id="seaDetail" aria-label="航行细节" hidden>
+    <option value="">航行细节</option><option value="bowfoam">舰艏浪花</option><option value="windflag">风中旗帜</option>
+  </select>
+  <button id="detailView" type="button" hidden aria-pressed="false">细节近景</button>
+  <button id="forecastleView" type="button" hidden aria-pressed="false">舰艏防护</button>
+  <button id="deckSound" type="button" aria-pressed="true">关闭人声</button>
+  <button id="seaBed" type="button" aria-pressed="true">关闭环境声</button>
+  <button id="fleetScore" type="button" aria-pressed="true">关闭配乐</button>
+  <button id="midwayView" type="button" aria-pressed="false">中途岛</button>
+  <button id="portraitView" type="button" hidden>人物特写</button>
+</div>
+
+<select id="landingDetail" class="view-tools" aria-label="LST-1 观察角度" hidden>
+  <option value="">档案全舰</option>
+  <option value="lst1Bow">艏门与坡道</option>
+  <option value="lst1Stern">艉部舰桥</option>
+</select>
+<div id="deckFlightLabel" aria-hidden="true" hidden></div>
+<div id="impactInset" aria-hidden="true" hidden><span>落水点</span></div>
+<output id="gunFeedback" class="sr-status" aria-live="polite"></output>
+<div id="voiceCaption" hidden style="pointer-events:none"></div>
+<!--end-watch-controls--><div id="alignment" class="view-tools" role="group" aria-label="飞机正交观察" hidden><button id="headOn" title="从机鼻正前方观察">正视</button><button id="planView" title="从正上方观察">俯视</button><button type="button" id="bellyView">仰视</button><button id="sideView" title="从侧面观察">侧视</button></div><div class="weather" role="group" aria-label="场景天气"><button data-light="dusk" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 13h16M4 16h12M5 12a5 5 0 0 1 10 0M10 2v3M2 7l2 1m12 0 2-1"/></svg>黄昏</button><button data-light="dawn" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 13h16M4 16h12M5 12a5 5 0 0 1 10 0M10 1v5m-2-3 2-2 2 2"/></svg>清晨</button><button id="cloudCover" type="button" aria-pressed="true" title="显示低云与海雾">云雾</button></div><div id="status" class="status" role="status" aria-live="polite">正在打开模型…</div><div class="stage-bottom"><div class="caption"><p class="latin" id="latin"></p><h1 id="title">航母全景</h1><p id="desc" class="description"></p></div><div class="tools" aria-label="模型操作"><select class="tool" id="partSelect" aria-label="部件检查" hidden></select><input id="partTravel" type="range" min="0" max="1000" step="1" aria-label="部件行程" hidden><button class="tool" id="leaveFlight" type="button" hidden>退出跟拍</button><button class="tool" id="gunDemo" type="button" hidden>舰炮演示</button><button class="tool" id="sea" aria-pressed="true" title="显示或隐藏海面，查看水线以下的船体"><svg class="icon"><use href="#wave"/></svg>海面</button><button class="tool" id="rotate" aria-pressed="false" title="切换自动环绕"><svg class="icon"><use href="#orbit"/></svg>环绕</button><button class="tool" id="minus" aria-label="缩小模型" title="缩小">−</button><button class="tool" id="plus" aria-label="放大模型" title="放大">＋</button><button class="tool" id="reset" title="恢复当前视角" aria-label="恢复当前视角"><svg class="icon"><use href="#resetIcon"/></svg></button></div></div></div></section>
+<nav aria-label="选择模型与近景"><div class="dock" id="dock"><button class="card" data-view="ship" data-group-name="赤城号" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/akagi.webp"><span>赤城号</span></button><button class="card" data-view="midway" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/midway-atoll.webp"><span>中途岛</span></button><button class="card" data-view="sub" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/nautilus.webp"><span>鹦鹉螺号</span></button><button class="card" data-view="haruna" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/haruna.webp"><span>榛名号</span></button><a class="card" href="https://animagus32.github.io/ww2-fleet-yamato/?compare=haruna"><img loading="lazy" alt="" src="runtime/fleet/exhibit/yamato-haruna.webp"><span>大和 · 榛名对照</span></a><button class="card" data-view="arashi" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/arashi.webp"><span>岚号</span></button><button class="card" data-view="nowaki" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/nowaki.webp"><span>野分号</span></button><button class="card" data-view="northampton" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/northampton.webp"><span>北安普敦号</span></button><button class="card" data-view="yorktown" data-group-name="约克城号" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/yorktown.jpg"><span>约克城号</span></button><button class="card" data-view="lst1" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/lst-1.webp"><span>LST-1 登陆舰</span></button><button class="card" data-view="hammann" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/hammann.webp"><span>哈曼号</span></button><button class="card" data-view="wildcat" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/wildcat.webp"><span>F4F 野猫</span></button><button class="card" data-view="dauntless" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/dauntless.webp"><span>SBD 无畏</span></button><button class="card" data-view="zero" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/zero.webp"><span>零式二一型</span></button><button class="card" data-view="val" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/val.webp"><span>九九式舰爆</span></button><button class="card" data-view="devastator" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/devastator.webp"><span>TBD 蹂躏者</span></button></div><div class="dock-sub" id="dockSub" hidden><span class="dock-sub-label" id="dockSubLabel"></span><div class="dock dock-sub-items" id="dockSubItems"><button class="card" data-view="deck" data-parent="ship" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/flight-deck.webp"><span>飞行甲板</span></button><button class="card" data-view="funnel" data-parent="ship" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/funnel.webp"><span>右舷烟囱</span></button><button class="card" data-view="lookout" data-parent="ship" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/lookout.webp"><span>瞭望员</span></button><button class="card" data-detail="yorktownIsland" data-parent="yorktown" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/yorktown-island.webp"><span>舰岛与舰桥</span></button><button class="card" data-detail="yorktownCatwalk" data-parent="yorktown" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/yorktown-catwalk.webp"><span>右舷走道</span></button><button class="card" data-detail="yorktownAir" data-parent="yorktown" aria-pressed="false"><img loading="lazy" alt="" src="runtime/fleet/exhibit/yorktown-air.webp"><span>空中机群</span></button></div></div><div class="legend"><span class="desk-only">拖动旋转　·　滚轮缩放　·　右键拖动平移</span><span class="touch-only">单指旋转　·　双指缩放或平移</span><span id="viewIndex" class="info-num"></span></div></nav></main>
+<dialog id="dialog" aria-labelledby="aboutTitle"><div class="dialogin"><div class="dialog-title"><h2 id="aboutTitle">模型资料</h2><button id="close" aria-label="关闭资料">✕</button></div><p>这组模型取自《赤城号 · 中途岛》精修工程。可从全舰走近甲板，也可单独查看同一工程中的舰艇与飞机。</p><dl><dt>时代背景</dt><dd>1942 年 6 月，中途岛</dd><dt>甲板机群</dt><dd>约克城甲板上停有 8 架 SBD 和 6 架 TBD，赤城甲板上停有 8 架九九式舰爆和 6 架零战。</dd><dt>配景模型</dt><dd>榛名、岚、野分、北安普敦、哈曼与鹦鹉螺，另有日美舰载机</dd></dl><p>水面舰和潜艇随现场编排自动航行。可暂停、跳转剧情、切换甲板岗位及晨昏光照。停机队形与人物面貌为场景编排，潜艇水下线型和部分涂装为近似复原。</p><!--fleet-gallery--><details><summary>舰队精修对照与航行片段</summary><figure style="margin:1rem 0"><figcaption>实时海面的同机位前后对照</figcaption><img loading="lazy" style="display:block;width:100%;height:auto" src="runtime/fleet/exhibit/sea-comparison.jpg" alt="赤城黄昏全舰和舰艏、约克城清晨舰艏三组海浪的同机位对照"></figure><figure style="margin:1rem 0"><figcaption>日舰舾装</figcaption><img loading="lazy" style="display:block;width:100%;height:auto" alt="日舰舾装修改前后对照" src="runtime/fleet/exhibit/japanese-comparison.jpg"></figure><figure style="margin:1rem 0"><figcaption>美舰与潜艇</figcaption><img loading="lazy" style="display:block;width:100%;height:auto" alt="美舰与潜艇修改前后对照" src="runtime/fleet/exhibit/us-comparison.jpg"></figure><figure style="margin:1rem 0"><figcaption>浪峰、舰艏浪与尾流</figcaption><img loading="lazy" style="display:block;width:100%;height:auto" alt="浪峰、舰艏浪与尾流修改前后对照" src="runtime/fleet/exhibit/water-comparison.jpg"></figure><figure style="margin:1rem 0"><figcaption>航行海况（12 秒）</figcaption><video id="waterStudy" style="width:100%;height:auto" controls playsinline preload="none" src="runtime/fleet/exhibit/water-underway.mp4"></video></figure></details><!--end-fleet-gallery--><!--exterior-refs--><details class="shipReferences">
+<summary>鹦鹉螺号 · 水面与水下</summary>
+<img loading="lazy" src="runtime/fleet/exhibit/nautilus-comparison.jpg" alt="同机位比较两版鹦鹉螺号的水面侧影、围壳与水下艉部" style="width:100%;height:auto">
+<figure><img loading="lazy" src="runtime/fleet/exhibit/19-n-29177.jpg" alt="鹦鹉螺号四月改装后在马雷岛外的侧影" style="width:100%;height:auto"><figcaption>1942 年 4 月 15 日，马雷岛。侧影用于核对围壳高度和艏部甲板。美国海军 19-N-29177。</figcaption></figure>
+<figure><img loading="lazy" src="runtime/fleet/exhibit/19-n-29179.jpg" alt="鹦鹉螺号在马雷岛外的另一张侧面档案照片" style="width:100%;height:auto"><figcaption>同日的另一视角，用于核对围壳开口和艉甲板走势。水下线型、颜色与活动件行程为展览推定。美国海军 19-N-29179。</figcaption></figure>
+</details><details><summary>六艘舰艇 · 实舰与比例模型对照</summary>
+<p>左栏是各舰的档案照片，右栏是本页模型。角度与海况有差异。点击舰名后的链接可查原始图注与比例模型。</p>
+<img loading="lazy" alt="榛名、岚、野分、北安普敦、哈曼和鹦鹉螺逐艘侧影对照" src="runtime/fleet/exhibit/fleet-comparison.jpg" style="width:100%;height:auto">
+<ul>
+<li>榛名，改装后的塔式舰桥、双烟囱和后桅。舰桥平台与索具近似。 <a target="_blank" rel="noopener" href="https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-fornv/japan/japsh-h/haruna.htm">NH 73073</a> · <a target="_blank" rel="noopener" href="https://www.fujimimokei.com/item/items/4968728600949/sp/">富士美 1:350 榛名</a></li>
+<li>岚，使用 1940 年 12 月试航照核对艏楼与烟囱。 <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Japanese_destroyer_Arashi_underway_in_December_1940.jpg">吴市图集，第 103 页</a> · <a target="_blank" rel="noopener" href="https://www.fujimimokei.com/item/items/4968728401430/sp/">富士美中途岛编队，含岚</a></li>
+<li>野分，使用 1941 年 4 月 19 日舞鹤试航照核对另一舷与舰艉。两艘阳炎型共用主体网格。 <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Nowaki_II.jpg">吴市图集，第 104 页</a> · <a target="_blank" rel="noopener" href="https://www.amiami.jp/top/detail/detail?gcode=TOY-SCL2-43195-R">Pit-Road 1:700 野分</a></li>
+<li>北安普敦，依 1942 年 4 月档案缩短前烟囱。靠泊小艇、桅楼细部为简化外形。 <a target="_blank" rel="noopener" href="https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-97000/NH-97808.html">NH 97808</a> · <a target="_blank" rel="noopener" href="https://imodeler.com/2024/04/ssmodels-uss-northampton-ca-26/">1:700 成品图集</a></li>
+<li>哈曼，参照 1942 年 1 月查尔斯顿照片补改良 12 号舷侧迷彩。每块斑纹的边界为近似。 <a target="_blank" rel="noopener" href="https://www.history.navy.mil/research/histories/ship-histories/danfs/h/hammann-i.html">NH 96828</a> · <a target="_blank" rel="noopener" href="https://www.tamiyausa.com/shop/1700-waterline-series/navy-destroyer-dd412-hammann/">田宫 1:700 哈曼</a></li>
+<li>鹦鹉螺，参考 1942 年 4 月马雷岛改装后照片核对围壳与前后甲板炮。艇底、舵与螺旋桨为推定。 <a target="_blank" rel="noopener" href="https://www.history.navy.mil/content/history/nhhc/our-collections/photography/numerical-list-of-images/nara-series/19-n/19-N-20000/19-N-29177.html">19-N-29177</a> · <a target="_blank" rel="noopener" href="https://modelingmadness.com/scott/misc/ships/sub.htm">Scott Van Aken 的 1:350 成品</a></li>
+</ul>
+<p>赤城舷侧的机枪平台和烟囱后的带罩座台分处上下两层，依据长谷川 1:350 成品的两舷侧照与局部图调整。北安普敦和哈曼的档案照可辨认甲板层次。照片遮挡处的机枪座、支撑和船员站位按画面推定。 <a target="_blank" rel="noopener" href="https://schizophonic9.com/re3/hasegawa_akagi_f.html">赤城两舷与局部图集</a> · <a target="_blank" rel="noopener" href="https://oceanexplorer.noaa.gov/photogrammetry/akagi/">NOAA 赤城遗址摄影测量</a></p>
+<p>人物基于 MakeHuman 的头面与眼球。F4F-4 和 SBD-3 使用 1942 年 6 月的六处无红心星徽。沙岛、东岛与斯皮特岛采用压缩的展示距离，东岛保留当时的三跑道布局。两军对话由 MiniMax Speech 2.8 HD 生成，日语及英语各使用三种声线。 <a target="_blank" rel="noopener" href="https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html">MakeHuman 系统资产</a> · <a target="_blank" rel="noopener" href="https://www.history.navy.mil/research/histories/naval-aviation-history/aircraft-markings.html">美国海军机徽沿革</a> · <a target="_blank" rel="noopener" href="https://www.nps.gov/articles/world-war-ii-facilities-at-midway.htm">中途岛历史设施</a></p>
+<p>1942 年 6 月 4 日，美军三个参战航母为约克城（CV-5）、企业（CV-6）和大黄蜂（CV-8）。本页选用约克城与第 17 特遣舰队的哈曼。约克城舰岛、烟囱、升降机和甲板停机参考美海军舰船局布置图与当日上午照片。编队间距、光照、机位及排烟随风变化均为场景演绎。北安普敦属于第 16 特遣舰队。 <a target="_blank" rel="noopener" href="https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/c/composition-of-us-forces.html">美军参战编成</a> · <a target="_blank" rel="noopener" href="https://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/midway/80-G-21627.html">约克城甲板，80-G-21627</a> · <a target="_blank" rel="noopener" href="https://www.ibiblio.org/hyperwar/NHC/NewPDFs/USN/War%20Damage%20Reports/USN%2C%20USS%20YORKTOWN%20%28CV-5%29%2C%20BOMB%20AND%20TORPEDO%20DAMAGE%20-%20Midway%2C%20June%204%20to%207%2C%201942%20%28LOST%20IN%20ACTION%29%20Imag.pdf">舰船局战损报告，附图 I</a></p>
+<p>约克城的舰艏栏索上悬挂床垫，飞行甲板班在舰岛附近照看 SBD，舷侧平台上两名水兵在玩双陆棋。12 人的具体站位、棋局、巡逻飞越路线和移动的涌浪属于场景演绎。环境声包含风浪、轮机和飞行中飞机的螺旋桨声。 <a target="_blank" rel="noopener" href="https://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/midway/80-G-312016.html">舰艏床垫与野猫，80-G-312016</a> · <a target="_blank" rel="noopener" href="https://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/midway/80-G-312011.html">双陆棋与橡胶垫，80-G-312011</a></p>
+<p>赤城的菊纹参考舰艏遗址影像。榛名舰桥、岚与野分的桅杆、北安普敦信号甲板参考上列照片；窗格细分、旗绳端点及涂色为近似。哈曼的桅旁直梯有舰员回忆作证。鹦鹉螺的栏索与木甲板按艇体边缘衔接。 <a target="_blank" rel="noopener" href="https://oceanexplorer.noaa.gov/photogrammetry/akagi/">NOAA 赤城舰艏</a> · <a target="_blank" rel="noopener" href="https://www.history.navy.mil/research/archives/digital-exhibits-highlights/action-reports/wwii-battle-of-midway/uss-hammann-action-report.html">哈曼号行动报告</a></p>
+</details>
+<!--end-exterior-refs--><details>
+<summary>约克城近景、空中机群与五月增援</summary>
+<p>约克城的舰桥窗框、信号平台、舷外停机支架、舷侧走道和升降机边缘，参考 5 月末干船坞照与 6 月 4 日甲板全景。天上的两架 SBD-3 取自约克城使用的机型，飞行过程按展览构图安排。 <a href="https://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/midway/80-G-13065.html" target="_blank" rel="noopener">5 月 29 日舰岛照</a> · <a href="https://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/midway/80-G-312019.html" target="_blank" rel="noopener">6 月 4 日甲板全景</a> · <a href="https://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/midway/80-G-32235.html" target="_blank" rel="noopener">SBD-3 档案照片</a></p>
+<p>沙岛的「五月增援」还原 5 月 26 日小鹰号飞机运输舰（APV-1）到达中途岛。美国海军舰史记录它于 5 月 29 日离开。两艘木质小艇的布置和停泊位置按同期船型与展览构图推定。 <a href="https://www.history.navy.mil/research/histories/ship-histories/danfs/k/kitty-hawk-apv-1-i.html" target="_blank" rel="noopener">小鹰号舰史</a></p>
+</details><details>
+<summary>同期舰型 · LST-1 坦克登陆舰</summary>
+<p>美国海军 LST-1 于 1942 年 12 月 14 日服役。本展单列其完工时外观，与 6 月中途岛场景分开展示。舰体轮廓、艉部舰桥和开敞车甲板以两张 1942 年本舰照片为依据。展开的艏门和坡道参考同一艘船的 1943 年照片。早期照片为黑白，涂色和水下轮廓为近似。 <a href="https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-97000/NH-97857.html" target="_blank" rel="noopener">1942 年在航原照</a> · <a href="https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-l/lst1.htm" target="_blank" rel="noopener">侧面与艏门档案</a> · <a href="https://www.history.navy.mil/research/histories/ship-histories/danfs/l/lst-1.html" target="_blank" rel="noopener">美国海军舰史</a></p>
+<figure style="margin:1rem 0"><img loading="lazy" style="display:block;width:100%;height:auto" src="runtime/fleet/exhibit/lst-1-reference.jpg" alt="1942 年 LST-1 档案照片与三维模型对照"></figure>
+</details><details>
+<summary>五种舰载机的照片与模型对照</summary>
+<figure style="margin:1rem 0"><img loading="lazy" style="display:block;width:100%;height:auto" src="runtime/fleet/exhibit/airframe-comparison.jpg" alt="五种舰载机的座舱、机罩、轮罩和翼面精修前后对照"></figure>
+<ul>
+<li>F4F-4 野猫的短座舱、轮舱与折翼线。 <a href="https://www.eduard.com/eduard/plastic-kits/profipack/aircraft/1-48/f4f-4-wildcat-early-1-48.html" target="_blank" rel="noopener">Eduard 1:48 图集</a></li>
+<li>SBD-3 无畏的进气口、串列座舱与镂孔襟翼。 <a href="https://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/midway/80-G-312000.html" target="_blank" rel="noopener">中途岛当日原照</a></li>
+<li>A6M2 零式二一型的机罩下缘进气口与短折叠翼尖。 <a href="https://www.tamiya.com/english/products/60317/index.html" target="_blank" rel="noopener">田宫 1:32 图集</a></li>
+<li>D3A1 九九式舰爆的固定轮罩和长座舱。 <a href="https://uk.airfix.com/community/blog-and-news/workbench/eastern-bloc-attacker-update-and-vintage-pearl-harbor-classic" target="_blank" rel="noopener">Airfix 成品与赤城起飞原照</a></li>
+<li>TBD-1 蹂躏者的座舱侧窗、折翼与翼面波纹。 <a href="https://www.midway.org/visit/our-exhibits/tbd-devastator-exhibit" target="_blank" rel="noopener">中途岛号博物馆全尺寸复原</a></li>
+</ul>
+<p>照片难以辨认的紧固件和拼缝按已有比例模型推定。</p>
+</details><details><summary>参考资料与开源署名</summary><p>新增舰艇与 TBD-1 对照<a href="https://commons.wikimedia.org/wiki/File:Yukikaze_2.jpg" target="_blank" rel="noopener">阳炎型同级舰照片</a>、<a href="https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-h/dd412.htm" target="_blank" rel="noopener">哈曼原照</a>、<a href="https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/images/h94000/h94596.jpg" target="_blank" rel="noopener">北安普敦 NH 94596</a>和<a href="https://www.midway.org/visit/our-exhibits/tbd-devastator-exhibit" target="_blank" rel="noopener">TBD 馆藏外形</a>。两舰的试航照片见上方逐舰对照。榛名舰桥及双烟囱参考<a href="https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-fornv/japan/japsh-h/haruna.htm" target="_blank" rel="noopener">美国海军历史照片 NH 73073</a>及<a href="https://note.com/thyme_craft/n/nb6d714536474" target="_blank" rel="noopener">Thyme Craft 的榛名舰桥制作图集</a>。美机轮廓对照<a href="https://www.ibiblio.org/hyperwar/USA/ref/FM/PDFs/FM30-30.PDF" target="_blank" rel="noopener">1942 年航空识别手册（印刷页 123、139）</a>和<a href="https://www.nationalww2museum.org/visit/museum-campus/us-freedom-pavilion/warbirds/douglas-sbd-dauntless" target="_blank" rel="noopener">SBD-3 馆藏实机</a>。日机外形参照<a href="https://www.awm.gov.au/collection/C397818" target="_blank" rel="noopener">赤城甲板原照</a>、Kaboldy 绘制的<a href="https://commons.wikimedia.org/wiki/File:Mitsubishi_A6M_Zero_drawing.svg" target="_blank" rel="noopener">零式三视图</a>和 MMK-Draw 绘制的<a href="https://commons.wikimedia.org/wiki/File:Aichi_D3A1_Val_-_3_vistas.svg" target="_blank" rel="noopener">九九式三视图</a>。机体外观重新建模，局部舱框、舰上小艇与索具位置为近似复原。赤城外形参考<a href="https://oceanexplorer.noaa.gov/photogrammetry/akagi/" target="_blank" rel="noopener"> NOAA 赤城影像档案</a>。潜艇围壳参考<a href="https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/images/n20000/n29177c.htm" target="_blank" rel="noopener">美国海军 1942 年照片</a>。白棉帽和望远镜参考澳大利亚战争纪念馆藏品 REL31006、REL35602。人物底模及皮肤源自 MakeHuman，天空全景为 Poly Haven 的 Kloofendal 48d Partly Cloudy，两者均为 CC0。查看器使用 Three.js（MIT）和 meshoptimizer（MIT）。</p></details></div></dialog>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol><symbol id="wave" viewBox="0 0 24 24"><path d="M2 8q3-4 6 0t6 0t8 0M2 15q3-4 6 0t6 0t8 0"/></symbol><symbol id="orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="10" ry="4.3" transform="rotate(-23 12 13)"/><circle cx="12" cy="11" r="4.1"/></symbol><symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol></svg>
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+MIT License
+
+Copyright (c) 2016-2025 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<script type="module" src="lib/fleet-exhibit/view.js"></script></body></html>

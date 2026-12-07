@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"><link rel="icon" href="data:,">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>舰队对决 · 二战舰队</title>
+    <meta name="theme-color" content="#0c1a1f">
+    <link rel="stylesheet" href="lib/fleet.css">
+    <link rel="stylesheet" href="lib/i18n/language.css">
+    <script type="module" src="lib/i18n/page.mjs"></script>
+    <script type="module" src="lib/fleet-main.mjs"></script>
+</head>
+<body data-screen="title">
+    <div id="fleet-shell">
+        <header class="immersive-topbar">
+            <div class="topbar-left">
+                <nav class="topbar-nav title-only" aria-label="场景导航">
+                    <a href="./" class="studio-link"><span aria-hidden="true">←</span> 二战舰队首页</a>
+                    <i></i>
+                    <a class="studio-link" href="midway-fleet.html" target="_blank" rel="noopener">舰队展览 ↗</a>
+                </nav>
+                <div class="command-status command-only">
+                    <button type="button" id="back-to-title" class="topbar-btn">← 封面</button>
+                    <span class="phase-badge"><i class="lamp" aria-hidden="true"></i><span id="phase">布阵阶段</span></span>
+                    <h2 id="chart-title">部署海图</h2>
+                </div>
+            </div>
+
+            <div class="topbar-center command-only">
+                <div class="scoreboard" id="scoreboard" aria-label="双方旗舰耐久"></div>
+                <time id="clock" aria-label="游戏剩余时间">05:00</time>
+            </div>
+
+            <div class="topbar-right">
+                <div class="game-controls command-only">
+                    <button id="speed" class="outline" hidden>1×</button>
+                    <button id="pause" class="outline" hidden>暂停</button>
+                    <button id="start" class="primary"><span aria-hidden="true">▶</span> 开始对决</button>
+                    <button type="button" id="drawer-toggle" class="topbar-btn" aria-expanded="true" aria-controls="command-drawer">收起编成</button>
+                </div>
+                <div class="topbar-utils">
+                    <div class="sound-controls" role="group" aria-label="对局声音">
+                        <label><input id="sound-enabled" type="checkbox" checked> 音效</label>
+                        <input id="sound-volume" type="range" min="0" max="100" value="65" aria-label="对局音量" title="对局音量">
+                    </div>
+                    <button type="button" id="rules-open" class="topbar-btn">对局规则</button>
+                    <button type="button" id="page-fullscreen" class="topbar-btn" title="切换全屏">全屏 ⛶</button>
+                    <button type="button" class="language-switch" data-language-switch lang="en" aria-label="Switch to English" hidden>English</button>
+                </div>
+            </div>
+        </header>
+
+        <section id="title-overlay" class="title-overlay" aria-label="进入指挥室">
+            <div class="title-art" aria-hidden="true"></div>
+            <div class="title-content">
+                <div class="kicker"><i></i> 1942 年 · 中途岛海域 <span>/</span> 旗舰对决</div>
+                <h1>舰队对决</h1>
+                <p class="title-matchup">赤城号 <span class="versus">对阵</span> <span id="blue-flagship">约克城号</span></p>
+                <div id="title-summary" class="title-summary" aria-label="当前对决配置"></div>
+                <div class="title-actions">
+                    <button type="button" id="enter-command" class="btn-primary">进入指挥室 →</button>
+                    <button type="button" id="quick-start" class="btn-secondary">直接开战</button>
+                </div>
+            </div>
+        </section>
+
+        <main id="command-shell" class="war-room" hidden>
+            <section class="map-card" aria-labelledby="chart-title">
+                <div class="field" id="field">
+                    <div id="map">
+                        <canvas id="chart" aria-hidden="true"></canvas>
+                        <canvas id="exchange" aria-hidden="true"></canvas>
+                        <div id="tokens" role="group" aria-label="海图上的单位"></div>
+                    </div>
+                    <canvas id="scene" hidden aria-label="三维单位跟拍"></canvas>
+                    <div id="follow-toolbar" hidden>
+                        <button id="overview">← 返回海图</button><button id="fitting-view" hidden></button>
+                        <span id="follow-title"></span><button id="follow-fullscreen" type="button">全屏</button>
+                    </div>
+                    <span id="view-status" role="status" hidden></span>
+                    <div id="result" hidden role="status">
+                        <div class="result-card"><div class="kicker small">对局结束</div><h2 id="result-title"></h2><p id="result-detail"></p>
+                            <div class="result-actions"><button id="review-open" class="primary">回看对局</button><button id="again" class="outline">原阵再战</button><button id="edit" class="outline">调整布阵</button></div>
+                        </div>
+                    </div>
+                    <details id="match-log" hidden>
+                        <summary><strong>关键时刻</strong><span id="latest-moment"></span></summary>
+                        <ol id="moments"></ol>
+                    </details>
+                </div>
+                <div id="review-controls" hidden role="group" aria-label="回放时间轴">
+                    <button id="review-play" class="outline">播放</button>
+                    <label class="review-track"><span>旗舰耐久走势 <output id="review-time" for="review-seek" aria-live="off"></output></span>
+                        <canvas id="integrity-chart" role="img" aria-label="双方旗舰耐久随时间的变化，红方为实线，蓝方为虚线"></canvas>
+                        <input id="review-seek" type="range" min="0" step="0.1" value="0" aria-label="回放时间">
+                    </label>
+                    <button id="review-close" class="quiet">返回结算</button>
+                </div>
+                <footer class="stage-foot">
+                    <span id="hint">拖动单位调整部署，点选单位查看方针。</span>
+                    <div id="layout-tools"><span id="layout-status"></span><button type="button" id="layout-reset" class="quiet">恢复默认布阵</button></div>
+                    <span class="legend"><i></i> 红方 <i></i> 蓝方</span>
+                </footer>
+            </section>
+
+            <aside id="command-drawer" class="command" aria-label="舰队编成">
+                <div class="command-scroll">
+                    <section class="setup-card" aria-label="美方旗舰与指挥设置">
+                        <div class="setup-head"><span>美方旗舰</span><select id="blue-flagship-picker" class="sr-select" aria-label="美方旗舰"></select></div>
+                        <div id="flagship-cards" class="flagship-cards" role="radiogroup" aria-label="选择美方旗舰"></div>
+                        <div class="ai-bar"><span>指挥模式</span><label class="ai-switch"><input type="checkbox" checked id="ai-enabled"><i></i><span>大模型 AI</span></label></div>
+                    </section>
+
+                    <div class="aside-head"><h3>舰队编成</h3></div>
+                    <div class="side-switch" id="teams"><button type="button" data-side="red" aria-pressed="true">赤城舰队</button><button type="button" data-side="blue" aria-pressed="false">约克城舰队</button></div>
+                    <div id="roster" class="roster" aria-label="舰队单位"></div>
+
+                    <section class="inspector" aria-labelledby="unit-title">
+                        <div class="portrait"><img id="unit-image" alt=""><div><div id="unit-kind"></div><h3 id="unit-title"></h3></div></div>
+                        <div class="detail-body">
+                            <div id="config">
+                                <label id="model-label">出场单位<select id="model"></select></label>
+                                <label>开局方针<select id="policy"></select></label>
+                            </div>
+                            <div id="decision" hidden>
+                                <div class="decision-top"><strong id="intent"></strong><span id="source"></span></div>
+                                <p id="reason"></p><div id="target"></div>
+                            </div>
+                            <p id="air-stores" hidden></p>
+                            <div class="inspector-actions">
+                                <button id="follow" class="outline full">查看 3D 跟拍 <span>↗</span></button>
+                                <a id="exhibit-link" class="outline full" target="_blank" rel="noopener">模型近景 ↗</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <dialog id="rules">
+        <form method="dialog"><h2>对局规则</h2><button aria-label="关闭">×</button></form>
+        <p>双方各有一艘旗舰、两艘护航舰和六架可单独部署的飞机。在己方半场拖动单位，点选后可换编或指定开局方针。红方飞机从赤城号依次起飞。美方默认由约克城号领队，蓝方飞机从甲板逐架起飞。布阵时可在右侧编成栏切换为北安普敦号，蓝方飞机将从海图东侧入场。各机离舰或入场后飞往各自的部署位置。</p>
+        <p>飞机的机枪和机炮只有在机头对准目标时才能开火。敌机从后方持续咬尾时，被追击的飞机会急转或俯冲，脱离后再转向寻找反击机会。飞机面板显示剩余弹药。战斗机打完机枪弹药后返航，攻击机投下炸弹或鱼雷并拉起后返航。返航飞机先在舰尾外绕行，等甲板空出再对正航向、下降接地，滑行停靠后补弹。进近条件不满足时会复飞。北安普敦号领队时，美方飞机沿进场航线返回海图东侧补给。</p>
+        <p>开战后双方自动行动。点击单位可跟拍并查看其行动理由。打开「大模型 AI」时，每方最多每 12 秒请求一次新决定，等待期间由本地 AI 继续对局。赛后点「回看对局」可拖动时间轴，点关键时刻会从前两秒开始播放。</p>
+        <p>开局布阵决定护航舰相对旗舰的位置。自由行动时，航母在己方海域巡航，北安普敦号领队向中部推进。轻型护航舰可短暂离队，随后归位。指定「照应旗舰」可让护航舰留在队内，指定「主动争胜」可让护航舰独立推进。</p>
+        <p>舰船交战时会转向寻找开阔水域。射界内已经瞄准、装填完毕的炮位可以同时齐射，各炮位独立装填。鱼雷的航迹可见，轻型舰和已经起速的舰船更有机会及时转舵规避。弹药抵达时按实际舰位结算，落空会溅起水花。中弹会留下焦痕，耐久降至一半后冒烟，降至四分之一后起火并侧倾。先让对方旗舰耐久归零即获胜。五分钟后比较双方旗舰剩余耐久比例，比例相同或双方同时退场则平局。</p>
+    </dialog>
+</body>
+</html>
