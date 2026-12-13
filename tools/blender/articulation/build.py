@@ -36,7 +36,10 @@ SCREW_CENTRES={
     'hammann':[(-46.38,3.63,-3.40)],'northampton':[(-81.61,5.90,-5.57),(-74.68,8.12,-4.99)],
     'haruna':[(-103.70,7.62,-7.00),(-96.56,9.34,-7.68)],
 }
-MODELS = ['sub','ship','yorktown',*STERNS,*PLANES]
+# Sketchfab airframes carry their own joints. The legacy triangle cuts are
+# valid only for aircraft with separate layers in the selected catalogue.
+CATALOG = json.loads((ROOT/'runtime/fleet/catalog.json').read_text())
+MODELS = ['sub','ship','yorktown',*STERNS,*(key for key in PLANES if key in CATALOG['articulation'])]
 # Coordinates are taken from the original deck outlines. Both middle bays clear the parked wheels.
 LIFTS = {'ship': (4,0,20.48,12.75,13.05), 'yorktown': (-24.7,-2.4,16.70,14.33,13.43)}
 OUTPUT = ROOT / 'runtime/fleet/exhibit/articulation'

@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {applyDecisions, defaultLayout, restoreLayout, startGame, STEP, stepGame} from '../lib/fleet-game.mjs';
 import {FleetReplay} from '../lib/fleet-replay.mjs';
-import {wreckEffectsUntil} from '../lib/fleet-damage.mjs';
+import {shipDamageAt, wreckEffectsUntil} from '../lib/fleet-damage.mjs';
+import {english} from '../lib/i18n/translate.mjs';
 
 test('review reproduces the played match across external orders, rewinds and the final tick', () => {
     const layout = defaultLayout();
@@ -40,6 +41,30 @@ test('review reproduces the played match across external orders, rewinds and the
         const flags = history.seek(sample.time).units.filter(u => u.slot === 0);
         for (const flag of flags) assert.equal(sample[flag.side], flag.hp / flag.maxHp);
     }
+});
+
+test('a submarine sinking gets its own replay even after an earlier loss on the same side', () => {
+    const game = startGame(defaultLayout());
+    for (const unit of game.units) unit.cooldown = 500;
+    for (const [id,impactDelay] of [['blue1',.2],['blue2',.6]]) {
+        const ship = game.units.find(u=>u.id===id);
+        game.hits.push({id:ship.slot,kind:'shell',time:0,impactDelay,duration:2.3,surfaceTarget:true,to:id,
+            outcome:'pending',power:ship.maxHp,toPoint:{x:ship.x,y:ship.y-.14,z:.06}});
+    }
+    const history = new FleetReplay(game);
+    for (let i=0;i<100;i++) {stepGame(game,STEP); history.record(game);}
+    const sinks = history.moments.filter(m=>m.sinking);
+    assert.equal(sinks.length,1);
+    const [moment] = sinks;
+    assert.equal(english(moment.label),'Nautilus begins to sink');
+    assert.equal(moment.time,.6);
+    assert.ok(history.moments.some(m=>m.id==='blue1' && m.label.endsWith('退场')));
+    const at = t => history.seek(t).units.find(u=>u.id==='blue2');
+    assert.deepEqual(moment.sinking,{id:'blue2',across:at(.6).damage.listSide});
+    const pose = shipDamageAt(at(5.2),5.2);
+    assert.ok(pose.sinking && pose.drop>0);
+    assert.equal(at(.3).damage,undefined);
+    assert.deepEqual(shipDamageAt(at(5.2),5.2),pose);
 });
 
 test('saved formations restore models, policies and placements and recover from stale data', () => {

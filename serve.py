@@ -15,7 +15,7 @@ import fleet_agent
 ROOT = Path(__file__).resolve().parent
 DEFAULT_PORT = 8023
 MAX_REQUEST_BYTES = 32_768
-PAGES = {'midway-fleet.html', 'fleet.html'}
+PAGES = {'fleet.html', 'midway-fleet.html'}
 GZIP_EXTENSIONS = {".html", ".css", ".js", ".mjs", ".json", ".svg", ".txt"}
 GZIP_MIN_BYTES = 1024
 _GZIP_LOCK = threading.Lock()
@@ -24,14 +24,14 @@ _GZIP_CACHE_MAX = 64
 
 
 def compressed_bytes(target, st):
-    """Return gzip-compressed bytes for a static text asset with bounded caching."""
+    """Return gzip-compressed static content with bounded caching."""
     key = (str(target), st.st_mtime_ns, st.st_size)
     with _GZIP_LOCK:
         cached = _GZIP_CACHE.get(key)
         if cached is not None:
             _GZIP_CACHE.move_to_end(key)
             return cached
-    data = gzip.compress(target.read_bytes(), compresslevel=6)
+    data = gzip.compress(target.read_bytes(), compresslevel=1 if target.suffix == ".glb" else 6)
     with _GZIP_LOCK:
         _GZIP_CACHE[key] = data
         _GZIP_CACHE.move_to_end(key)
@@ -64,7 +64,7 @@ class FleetHandler(SimpleHTTPRequestHandler):
         if not path.is_relative_to(ROOT):
             return None
         relative = path.relative_to(ROOT)
-        if relative == Path("."):
+        if relative in {Path("."), Path("index.html")}:
             candidate = ROOT / "index.html"
             return candidate if candidate.is_file() else None
         if relative.as_posix() in PAGES and path.is_file():
@@ -85,7 +85,8 @@ class FleetHandler(SimpleHTTPRequestHandler):
 
         st = target.stat()
         etag = f'W/"{st.st_mtime_ns:x}-{st.st_size:x}"'
-        compressible = target.suffix.lower() in GZIP_EXTENSIONS and st.st_size >= GZIP_MIN_BYTES
+        battle_landscape = target.parent == ROOT / "runtime/bocage" and target.match("drive-*.glb")
+        compressible = st.st_size >= GZIP_MIN_BYTES and (target.suffix.lower() in GZIP_EXTENSIONS or battle_landscape)
         inm = self.headers.get("If-None-Match", "")
         if inm == "*" or etag in [tok.strip() for tok in inm.split(",") if tok.strip()]:
             self.send_response(HTTPStatus.NOT_MODIFIED)
@@ -102,6 +103,8 @@ class FleetHandler(SimpleHTTPRequestHandler):
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Encoding", "gzip")
+            if battle_landscape:
+                self.send_header("X-Uncompressed-Content-Length", str(st.st_size))
             self.send_header("Content-Length", str(len(gz)))
             self.send_header("ETag", etag)
             self.send_header("Vary", "Accept-Encoding")

@@ -4,6 +4,29 @@
 
 印度洋场景以 1942 年春为背景。打开 `akagi-1942.blend` 可旋转、编辑整舰。主相机从左舷舰艏方向俯看；`akagi-underway.png` 是该机位的 Cycles 静帧。`views` 另存水线低机位、右舷舰艉、舰桥和后甲板特写，以及隐藏海面后的四面检查图。
 
+## 中途岛网页舰载机
+
+展览、甲板放飞、舰队对决和模型库使用下列 Sketchfab 原件的适配版。将原作下载为 GLB，按表中文件名保存到仓库根目录的 `参考模型/Sketchfab-中途岛/`。
+
+| 文件 | 作品和作者 | 许可 |
+| --- | --- | --- |
+| `zero.glb` | [A6M2](https://sketchfab.com/3d-models/mitsubishi-a6m2-zero-zeke-d701787b75fa4c979792b0c0c14221e2) · Savinien B. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `val.glb` | [D3A1](https://sketchfab.com/3d-models/aichi-d3a1-type-99-carrier-bomber-ai-208-de101e23e4e044b2909135416d8755d8) · mgg8 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `wildcat.glb` | [F4F](https://sketchfab.com/3d-models/grumman-f4f-wildcat-airplane-ac26b8bf6be44ba7b903ca7fbdedf7e4) · Kohl 3D | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `dauntless.glb` | [SBD-3](https://sketchfab.com/3d-models/douglas-sbd-3-685c95ec16a94c1b8d500615e5d3ec0f) · PaintedTarget | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `devastator.glb` | [TBD-1](https://sketchfab.com/3d-models/douglas-tbd-1-devastator-1512-69294e0095454229970945e947161a0e) · mgg8 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+[重建脚本](sketchfab_aircraft.py) 保留 UV 和原作造型，统一比例和朝向，按转轴拆出螺旋桨和舵面。F4F 和 SBD-3 的星徽按机身和机翼曲面投影，F4F 原作未注明具体亚型。A6M2 保留作者的绿色涂装。机号、色彩与机位是展示选择，不能用于确认 1942 年 6 月的特定单机。[美国海军舰载机照片](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/ac-usn22/t-types/tbd-sb.htm)
+
+[座舱机组](flight_crew.py)沿用甲板人员的 MakeHuman HM08 头部网格（CC0）。每架飞机都有驾驶员，D3A1、SBD-3 和 TBD-1 另有一名后座观察员。姿势、服装颜色和座位安排为展览推定。坐姿和飞行装备参考[美国海军照片](https://www.history.navy.mil/our-collections/photography/us-people/t/thach-john-s.html)，飞行帽拼缝和耳垫参考[史密森尼博物馆收藏的日本飞行帽](https://postalmuseum.si.edu/object/nasm_A19772512000)。A6M2 和 SBD-3 保留原舱框，将玻璃改为透明。展览中点击**座舱**可近距离查看机组。
+
+在根目录运行，需要 Blender 5.3、Node.js、npm 和 cwebp。可在命令末尾加 `-- zero` 单独重建一架。旧版 Blender 展览和下文的历史对照图保留当时的机体。网页机体已包含活动部件，无需再叠加旧的细节层和裁切数据。
+
+```sh
+rtk blender -b --factory-startup --python-exit-code 1 -P tools/blender/akagi/sketchfab_aircraft.py
+rtk make fleet-exhibit model-library
+```
+
 ### 赤城号微缩陈列样件
 
 可编辑样件（`miniature/akagi-miniature.blend`） · [全舰渲染](miniature/akagi-miniature.png)

@@ -34,3 +34,5 @@ fleet-exhibit: ## 导出中途岛离线展览
 	$(PYTHON) tools/export_fleet_exhibit.py dist/midway-fleet.html
 
 exhibits: fleet-exhibit ## 重新导出全部离线页面
+
+

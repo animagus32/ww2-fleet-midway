@@ -4,6 +4,29 @@
 
 The Indian Ocean scene is set in the spring of 1942. Open `akagi-1942.blend` to orbit and edit the whole ship. The main camera looks down from ahead of the port bow; `akagi-underway.png` is the Cycles still of that camera position. `views` also holds a low waterline camera, the starboard stern, close-ups of the bridge and the aft deck, and the four-sided inspection views with the sea hidden.
 
+## Midway carrier aircraft on the web
+
+The exhibit, deck launches, Fleet Duel and the model library share adaptations of these Sketchfab models. Download the original GLBs into `参考模型/Sketchfab-中途岛/` at the repository root under the file names below.
+
+| File | Model and artist | License |
+| --- | --- | --- |
+| `zero.glb` | [A6M2](https://sketchfab.com/3d-models/mitsubishi-a6m2-zero-zeke-d701787b75fa4c979792b0c0c14221e2) · Savinien B. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `val.glb` | [D3A1](https://sketchfab.com/3d-models/aichi-d3a1-type-99-carrier-bomber-ai-208-de101e23e4e044b2909135416d8755d8) · mgg8 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `wildcat.glb` | [F4F](https://sketchfab.com/3d-models/grumman-f4f-wildcat-airplane-ac26b8bf6be44ba7b903ca7fbdedf7e4) · Kohl 3D | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `dauntless.glb` | [SBD-3](https://sketchfab.com/3d-models/douglas-sbd-3-685c95ec16a94c1b8d500615e5d3ec0f) · PaintedTarget | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `devastator.glb` | [TBD-1](https://sketchfab.com/3d-models/douglas-tbd-1-devastator-1512-69294e0095454229970945e947161a0e) · mgg8 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+The [build script](sketchfab_aircraft.py) preserves the artists’ shapes and UVs, normalizes scale and orientation, and separates the propellers and control surfaces. The F4F and SBD-3 stars follow the curvature of the wings and fuselage. The Wildcat artist does not specify the subvariant. The A6M2 retains its green livery. Paint, aircraft codes and deck assignments illustrate the scene and do not establish the identity of a particular aircraft in June 1942. [US Navy carrier photographs](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/ac-usn22/t-types/tbd-sb.htm)
+
+The [seated aircrew](flight_crew.py) use the deck crew’s CC0 MakeHuman HM08 head. Each aircraft has a pilot. The D3A1, SBD-3 and TBD-1 also have a rear observer. The poses, colours and occupied seats are illustrative. [U.S. Navy photographs](https://www.history.navy.mil/our-collections/photography/us-people/t/thach-john-s.html) informed the seating and flight gear. The [Smithsonian’s Japanese flying helmet](https://postalmuseum.si.edu/object/nasm_A19772512000) provided a reference for the panel seams and ear pads. The A6M2 and SBD-3 retain the original canopy frames with transparent panes. Select **Cockpit** in the exhibit to inspect the figures.
+
+Run from the root with Blender 5.3, Node.js, npm and cwebp. Append `-- zero` to rebuild a single aircraft. Older Blender scenes and the comparison plates below preserve earlier designs. The current web models include their own pivots and omit the previous surface overlays and cut lists.
+
+```sh
+rtk blender -b --factory-startup --python-exit-code 1 -P tools/blender/akagi/sketchfab_aircraft.py
+rtk make fleet-exhibit model-library
+```
+
 ### Akagi Miniature Display Model
 
 Editable model (`miniature/akagi-miniature.blend`) · [Full-ship render](miniature/akagi-miniature.png)

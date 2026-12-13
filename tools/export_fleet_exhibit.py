@@ -7,13 +7,20 @@ import re
 from tempfile import NamedTemporaryFile
 
 try:
-    from export_core import (ROOT, STATIC, embed_file, embed_manifest, inline_page_modules,
-                             module_map, script_json)
+    from export_core import ROOT, STATIC, embed_file, inline_page_modules, module_map, script_json
 except ImportError:  # imported as tools.export_fleet_exhibit
-    from tools.export_core import (ROOT, STATIC, embed_file, embed_manifest, inline_page_modules,
-                                   module_map, script_json)
+    from tools.export_core import ROOT, STATIC, embed_file, inline_page_modules, module_map, script_json
 
 ENTRY = ROOT / "midway-fleet.html"
+
+
+def manifest_files(value, path=()):
+    if isinstance(value, str) and value.startswith("runtime/fleet/"):
+        yield path, value
+    elif isinstance(value, (dict, list)):
+        entries = value.items() if isinstance(value, dict) else enumerate(value)
+        for key, child in entries:
+            yield from manifest_files(child, (*path, key))
 
 
 def export(output):
@@ -28,9 +35,28 @@ def export(output):
     page = re.sub(r'<link rel="stylesheet" href="([^"]+)">',
                   lambda m: "<style>\n" + (ROOT / m[1]).read_text() + "</style>", page)
     scripts = []
+    blocks = []
+    files = {}
     for key in ("catalog", "exhibit"):
-        manifest = embed_manifest(json.loads((STATIC / f"{key}.json").read_text()), ROOT, STATIC)
-        scripts.append(f'<script type="application/json" id="fleet-{key}">{script_json(manifest)}</script>')
+        manifest = json.loads((STATIC / f"{key}.json").read_text())
+        references = []
+        for path, name in manifest_files(manifest):
+            if name not in files:
+                files[name] = len(blocks)
+                blocks.append(("application/octet-stream", embed_file(name, ROOT, STATIC)))
+            references.append((path, files[name]))
+        # Each ship has its own dense table of exhaust vertices and indices.
+        # Leave these out of the startup JSON until the ship is displayed.
+        if key == "exhibit":
+            ships = manifest.get("exhaust", {}).get("ships", {})
+            for ship, plumes in ships.items():
+                references.append((("exhaust", "ships", ship), len(blocks)))
+                blocks.append(("application/json", script_json(plumes)))
+                ships[ship] = None
+        packed = {"manifest": manifest, "references": references}
+        scripts.append(f'<script type="application/json" data-asset-blocks id="fleet-{key}">{script_json(packed)}</script>')
+    for index, (mime, payload) in enumerate(blocks):
+        scripts.append(f'<script type="{mime}" id="fleet-asset-{index}">{payload}</script>')
     page = inline_page_modules(page, scripts, ROOT, entry_error="window.fleetEntryError")
 
     output.parent.mkdir(parents=True, exist_ok=True)

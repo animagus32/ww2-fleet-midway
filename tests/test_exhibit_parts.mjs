@@ -74,7 +74,17 @@ test('published layers expose every expected pivot and address the matching orig
     const aircraft=['wildcat','zero','val','dauntless','devastator'];
     const expected={sub:['aftPlanes','bowPlanes','scope','screws','rudder'],ship:['lift'],yorktown:['lift']};
     for(const key of ['arashi','nowaki','northampton','hammann','haruna'])expected[key]=['rudder','screws'];
-    for(const key of aircraft)expected[key]=['elevator','rudder',...(key==='dauntless'?['brakes']:[])];
+    for (const key of aircraft) {
+        const asset = glb(catalog.models[key]);
+        check(asset.nodes,['elevator','rudder',...(key==='dauntless'?['brakes']:[])]);
+        assert.equal(catalog.articulation[key], undefined, 'built-in surfaces must not get a second overlay');
+        assert.equal(catalog.airframeDetails[key], undefined);
+        const credit = asset.nodes.find(node=>node.extras?.source)?.extras;
+        assert.match(credit.source,/^https:\/\/sketchfab\.com\/3d-models\//);
+        assert.match(credit.license,/^CC(-BY|0)-/);
+        assert.ok(credit.author && credit.changes);
+        assert.ok(asset.images.length>0 && asset.images.every(img=>img.bufferView!==undefined));
+    }
     for(const [key,parts] of Object.entries(expected)){
         const layer=glb(catalog.articulation[key]);check(layer.nodes,parts);
         const cuts=JSON.parse(layer.nodes.find(n=>n.extras?.cuts).extras.cuts);

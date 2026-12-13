@@ -47,6 +47,17 @@ test('the battle instrument panel and compass stay readable in English', () => {
     ]) assert.equal(english(source), expected);
 });
 
+test('the respawn countdown, reinforcement waves and battle report read in English', () => {
+    for (const [source, expected] of [
+        ['7.0 秒', '7.0 s'],
+        ['敌方增援 · 第 2 波', 'Enemy reinforcements · Wave 2'],
+        ['广场陷入争夺', 'The square is contested'],
+        ['战局结算', 'Battle Report'],
+        ['冷却 1.2 秒', 'Cooldown 1.2 s'],
+    ]) assert.equal(english(source), expected);
+    assert.doesNotMatch(english('敌方增援 · 第 2 波'), /\p{Script=Han}/u);
+});
+
 test('photo captions keep the complete description when it contains punctuation', () => {
     const note = '从两队入场到烟幕散去，沿十一段镜头看完整交锋。';
     assert.equal(english('路口交锋。' + note), 'At the crossroads. ' + english(note));

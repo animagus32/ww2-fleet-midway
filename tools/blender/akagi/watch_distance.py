@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 from pathlib import Path
+import struct
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -20,6 +21,61 @@ def faces(fleet, work, gltfpack):
     geometry.write_bytes(pack(doc, binary))
     subprocess.run([gltfpack, "-i", geometry, "-o", fleet / "exhibit/watch-distance.glb",
                     "-cc", "-noq", "-kn", "-kv", "-si", "0.02", "-se", "0.04", "-sa"], check=True)
+
+
+def lookout(fleet, work, gltfpack):
+    reduced = work / "lookout-reduced.glb"
+    subprocess.run([gltfpack, "-i", fleet / "lookout.glb", "-o", reduced, "-noq", "-kn", "-km", "-kv",
+                    "-si", "0.034", "-se", "0.012", "-sa"], check=True)
+    doc, chunk = unpack(reduced.read_bytes())
+    # -noq permits direct access to the float UVs and normalized byte vertex colours.
+    data = bytearray(chunk[8:])
+
+    def attribute(primitive, name):
+        accessor = doc["accessors"][primitive["attributes"][name]]
+        view = doc["bufferViews"][accessor["bufferView"]]
+        return view["byteOffset"] + accessor.get("byteOffset", 0), view["byteStride"], accessor["count"]
+
+    # Sample the published albedo into the surviving vertices. The face texture and the
+    # pre-existing brow/hair vertex colours both contribute to the distant head.
+    resolution = 128
+    pixels = {}
+    srgb = [i / 255 for i in range(256)]
+    linear = [s / 12.92 if s <= .04045 else ((s + .055) / 1.055) ** 2.4 for s in srgb]
+    for part in doc["meshes"][0]["primitives"]:
+        material = doc["materials"][part["material"]]
+        pbr = material["pbrMetallicRoughness"]
+        tint = pbr.get("baseColorFactor", [1, 1, 1, 1])
+        texture = pbr.get("baseColorTexture")
+        if texture:
+            image = doc["textures"][texture["index"]]["source"]
+            if image not in pixels:
+                view = doc["bufferViews"][doc["images"][image]["bufferView"]]
+                start = view["byteOffset"]
+                pixels[image] = subprocess.run([
+                    "ffmpeg", "-v", "error", "-i", "pipe:0", "-vf", f"scale={resolution}:{resolution}:flags=area",
+                    "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"],
+                    input=data[start:start + view["byteLength"]], stdout=subprocess.PIPE, check=True).stdout
+            uv, uv_stride, _ = attribute(part, "TEXCOORD_0")
+        color, stride, count = attribute(part, "COLOR_0")
+        for i in range(count):
+            if texture:
+                u, v = struct.unpack_from("<2f", data, uv + i * uv_stride)
+                pixel = 3 * (int(v % 1 * resolution) * resolution + int(u % 1 * resolution))
+            for channel in range(3):
+                index = color + stride * i + channel
+                albedo = linear[pixels[image][pixel + channel]] if texture else 1
+                data[index] = round(data[index] * tint[channel] * albedo)
+        part["attributes"].pop("TEXCOORD_0", None)
+        part["material"] = int(material["name"].startswith("Web Optics") and "strap" not in material["name"])
+
+    doc["materials"] = [dict(name=name, pbrMetallicRoughness=dict(metallicFactor=metal, roughnessFactor=rough))
+                        for name, metal, rough in [("Lookout uniform and skin", 0, .82), ("Binoculars", .23, .36)]]
+    for key in ("images", "textures", "samplers"):
+        doc.pop(key, None)
+    reduced.write_bytes(pack(doc, chunk[:8] + data))
+    subprocess.run([gltfpack, "-i", reduced, "-o", fleet / "exhibit/lookout-distance.glb", "-cc", "-ce", "ext",
+                    "-kn", "-kv", "-noq"], check=True)
 
 
 def stations(fleet, work, gltfpack):
@@ -73,3 +129,4 @@ if __name__ == "__main__":
     with TemporaryDirectory() as directory:
         faces(args.fleet, Path(directory), args.gltfpack)
         stations(args.fleet, Path(directory), args.gltfpack)
+        lookout(args.fleet, Path(directory), args.gltfpack)

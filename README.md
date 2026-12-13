@@ -75,7 +75,7 @@ The modelling notes record the archival basis, the reconstruction choices and th
 
 ## Kernel snapshot
 
-This repository carries a snapshot of [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core): `963a9d3b18f3304048e56e1fd21dfba096a7931a`. The kernel files sit at **the same relative paths**, so module references and asset manifests need no rewriting.
+This repository carries a snapshot of [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core): `54110c75ebb0125f30b1cbba3ed37cf72306985a`. The kernel files sit at **the same relative paths**, so module references and asset manifests need no rewriting.
 
 - Snapshot manifest: [vendor/core-manifest.json](vendor/core-manifest.json) (per-file sha256)
 - Shared sea textures: `runtime/fleet/`; third-party runtime and licences: `runtime/vendor/`
@@ -89,7 +89,7 @@ Change the kernel in the source workspace and re-materialise this repository; do
 | [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core) | The browser kernel shared by the WWII fleet and land exhibitions: i18n, the Three.js runtime, model and sea loading, audio and projection helpers, shared sea textures and the modelling method. | [Live Site](https://animagus32.github.io/ww2-fleet-core/) |
 | [ww2-fleet-denmark](https://github.com/animagus32/ww2-fleet-denmark) | The Denmark Strait, 24 May 1941: a model exhibit of Hood, Prince of Wales, Prinz Eugen and Bismarck, plus a battle replay that follows the historical timeline. | [Live Site](https://animagus32.github.io/ww2-fleet-denmark/) |
 | [ww2-fleet-yamato](https://github.com/animagus32/ww2-fleet-yamato) | Yamato as she was in April 1945: close views of the bridge, forward deck, stern and waterline, a side-by-side comparison with Haruna at the same scale, and a version merged from two source models. | [Live Site](https://animagus32.github.io/ww2-fleet-yamato/) |
-| [ww2-tank-battle](https://github.com/animagus32/ww2-tank-battle) | Playable 3D WWII tank battle in the browser: 10 tanks across 4 nations (US/DE/SU/IT), 2 switchable Normandy battlefields, real-engine Web Audio synthesis, a 10-tank 3D exhibit, and a 54-second orchard encounter. | [Live Site](https://animagus32.github.io/ww2-tank-battle/) |
+| [ww2-tank-battle](https://github.com/animagus32/ww2-tank-battle) | Drive 17 armored vehicles across six maps in Orchard Defense or defend Suzhou Creek in an alternate 1937 Shanghai. Explore the 3D exhibit, race in the rally or watch a 54-second orchard encounter. | [Live Site](https://animagus32.github.io/ww2-tank-battle/) |
 
 ## Sources, credits and licence
 

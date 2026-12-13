@@ -46,8 +46,8 @@ dialog{color:var(--cream);background:#1b2c2b;border:1px solid #94a9946b;padding:
 .solo-controls .solo-views button{flex:1 1 auto}
 .solo-controls #soloFlightMode{background:#e8cea3;color:#302b23}
 .solo-controls button:disabled{opacity:.48}
-@media(max-width:650px){.solo-controls button{min-height:36px;padding:5px 9px}}
-@media(max-width:410px){#stage:has(#alignment.solo-controls:not([hidden])) .weather{top:98px}}
+@media(max-width:650px){#alignment.solo-controls{max-width:calc(100% - 24px)}.solo-controls button{min-height:36px;padding:5px 7px}}
+@media(max-width:570px){#stage:has(#alignment.solo-controls:not([hidden])) .weather{top:98px}}
 
 #seaDetail,#midwayDetail,#landingDetail{color:#f1e8d3;background:#273737;border:0;border-radius:2px;height:31px;max-width:100%;font:500 12px/1.2 var(--sans);color-scheme:dark}#seaDetail[hidden],#midwayDetail[hidden],#landingDetail[hidden]{display:none}
 #landingDetail{border:1px solid #e0c4a16b;border-radius:5px;padding:0 5px}

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {Group, TextureLoader} from '../runtime/vendor/fleet-three.mjs';
-import {cloneFleetModel} from '../lib/fleet-assets.mjs';
+import {GLTFLoader, Group, TextureLoader} from '../runtime/vendor/fleet-three.mjs';
+import {cloneFleetModel, fleetModel, hullDetail, sailingModel} from '../lib/fleet-assets.mjs';
 import {applyFlagWind, flagLens, setFlagTime} from '../lib/fleet-exhibit/flag_wind.js';
 import {attachExhaust} from '../lib/fleet-exhibit/exhaust.js';
 
@@ -58,4 +58,46 @@ test('game ships use the exhibit funnel outlets with independently adjustable ex
     yorktown.dispose();
     assert.equal(hull.children.length,0);
     assert.ok(carrier.children[0].visible);
+});
+
+test('moving carriers skip the static park fittings and paint without mutating the exhibition template', async t => {
+    const catalog={
+        models:{yorktown:'carrier',detail_yorktown:'detail',val:'plane'},
+        airframeDetails:{yorktown:'static-park'},
+        airWearModels:['park','yorktown'],airWear:'static-wear',
+    };
+    globalThis.document={getElementById:()=>null};
+    t.after(()=>{delete globalThis.document;});
+    t.mock.method(globalThis,'fetch',async()=>({ok:true,json:async()=>catalog}));
+    const requests=[];
+    t.mock.method(GLTFLoader.prototype,'loadAsync',async url=>{
+        requests.push(url);
+        const scene=new Group();
+        scene.userData.windHoists={count:0}; // No flag canvas in this loading fixture.
+        return {scene};
+    });
+    t.mock.method(TextureLoader.prototype,'loadAsync',async url=>{requests.push(url);return {};});
+    const moving=await sailingModel('yorktown');
+    assert.equal(sailingModel('val'),fleetModel('val'));
+    await sailingModel('val');
+    assert.deepEqual(requests,['carrier','plane']);
+    const still=await fleetModel('yorktown');
+    assert.ok(still.getObjectByName('Airframe exterior fittings'));
+    assert.equal(moving.getObjectByName('Airframe exterior fittings'),undefined);
+    assert.equal(await sailingModel('yorktown'),moving);
+    assert.deepEqual(requests.slice(2).sort(),['carrier','static-park','static-wear']);
+
+    // A late arrival should invalidate shadows once, and only when visible.
+    const update=hullDetail(moving,'yorktown');
+    update(150,250);
+    update(900,250);
+    await new Promise(resolve=>setImmediate(resolve));
+    const detail=moving.getObjectByName('detail_yorktown');
+    assert.equal(detail.visible,false);
+    assert.equal(update(900,250),false);
+    assert.equal(update(150,250),true);
+    assert.equal(detail.visible,true);
+    assert.equal(update(600,250),false);
+    assert.equal(update(800,250),true);
+    assert.equal(detail.visible,false);
 });

@@ -75,7 +75,7 @@ make check
 
 ## 内核快照
 
-本仓库携带 [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core) 的内核快照：`963a9d3b18f3304048e56e1fd21dfba096a7931a`。内核文件按**相同相对路径**存放，因此模块引用与资源清单无需改写。
+本仓库携带 [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core) 的内核快照：`54110c75ebb0125f30b1cbba3ed37cf72306985a`。内核文件按**相同相对路径**存放，因此模块引用与资源清单无需改写。
 
 - 快照清单：[vendor/core-manifest.json](vendor/core-manifest.json)（逐文件 sha256）
 - 共享海面贴图：`runtime/fleet/`；第三方运行库与其许可证：`runtime/vendor/`
@@ -89,7 +89,7 @@ make check
 | [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core) | 二战舰船与陆战展览共用的浏览器内核：i18n、Three.js 运行时、模型与海面加载、音效与放映工具、共享海面贴图与建模方法。 | [在线体验](https://animagus32.github.io/ww2-fleet-core/) |
 | [ww2-fleet-denmark](https://github.com/animagus32/ww2-fleet-denmark) | 1941 年 5 月 24 日丹麦海峡：胡德、威尔士亲王、欧根亲王与俾斯麦的模型展览，以及按时间轴播放的交战回放。 | [在线体验](https://animagus32.github.io/ww2-fleet-denmark/) |
 | [ww2-fleet-yamato](https://github.com/animagus32/ww2-fleet-yamato) | 1945 年 4 月最终型的大和号：舰桥、前甲板、舰艉与水线近景，与榛名号同尺度并航对照，以及两份来源模型合建的版本。 | [在线体验](https://animagus32.github.io/ww2-fleet-yamato/) |
-| [ww2-tank-battle](https://github.com/animagus32/ww2-tank-battle) | 1944 年夏诺曼底：浏览器即玩的 3D 坦克对战（美/德/苏/意 4 阵营 10 款坦克、2 张可切换战场、实车引擎 Web Audio 实时合成）、10 车三维装甲展览与 54 秒果园遭遇沙盘。 | [在线体验](https://animagus32.github.io/ww2-tank-battle/) |
+| [ww2-tank-battle](https://github.com/animagus32/ww2-tank-battle) | 在诺曼底果园的 6 张战场上驾驶 17 款装甲车辆，或进入架空的 1937 年上海守卫苏州河。另有装甲展览、竞速和 54 秒果园遭遇短片。 | [在线体验](https://animagus32.github.io/ww2-tank-battle/) |
 
 ## 史料、署名与许可
 

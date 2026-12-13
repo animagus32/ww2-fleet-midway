@@ -2,6 +2,8 @@
 
 **English** | [中文](README.zh-CN.md)
 
+The aircraft details below document an earlier edition. All five current Midway web aircraft use the [Sketchfab build](../akagi/README.md) with moving parts embedded in each model.
+
 After a visitor picks an exhibit in the Midway exhibit, "Inspect part" moves the camera close to the hinge; drag the travel slider and select "Inspect part" again to restore the action of the scene that instance belongs to. The Nautilus is submerged by default; click "Surface view" to inspect the waterline, the fairing and the foredeck. The periscope slider travels from extended to retracted. In the harbour exhibit, pick "May reinforcements" first to inspect the crane hook and the boats separately. The Denmark Strait exhibit uses the same part selection and the same slider. When the system "Reduce motion" is enabled, both exhibits start paused.
 
 ## Nautilus
@@ -17,7 +19,7 @@ Two original photographs from Mare Island dated 15 April 1942 constrain the low 
 | Hood, Prince of Wales, Prinz Eugen, Bismarck | Each keeps its own stern shape, its bottom paint, its shafting and its number of rudders. The rudder blade and its turning axis are modelled separately, and the fixed bearing moves with the hull. In the replay the rudder angle follows the heading of the exhibit track. |
 | LST-1, the cutters and the wooden boats | The two doors of the LST-1 first swing open about their own hinges, then a fixed-length ramp is lowered; the inner plating, the stiffeners, the sills and the ramp thickness of both doors can be inspected at the bow. The cutter hook and the rope length are linked, and the two boats rise and fall slightly in different phases. The May reinforcements and the December LST-1 belong to separate scenes. |
 | The five Midway carrier types | Paint, fabric, canopies and sealing edges are separated. The ailerons and the elevators are cut out of the original wing and tail meshes. Each of the five keeps its own outline, its recognition markings and the corrugations of the TBD. The perforated panels of the SBD follow the wing when they are opened, revealing a dark red inner face and the walls of the holes. |
-| Walrus, Ar 196 | The control surfaces are split from the tail surfaces of their own type, keeping the textures and the texture coordinates. Both aircraft keep their own fabric, alloy, canopy glass and sealing edges. |
+| Walrus, Ar 196 | The rudder, elevator and propeller use geometry from each Sketchfab source. The Walrus keeps its original textures. The Ar 196 uses three base colours and representative German markings. The comparison plates and timings below document the earlier locally built aircraft. |
 
 The photo index of the ship and aircraft subtypes is kept with the original project. The elevator travel, the rudder angles, the propeller speeds and the crane hook motion are animation values set for close inspection. The deck wheel stops, the boat positions and the lighting belong to the exhibit staging. [Midway item-by-item historical record](../akagi/fleet-detail-refit/historical-review.md) ([中文](../akagi/fleet-detail-refit/historical-review.zh-CN.md)) · [Denmark Strait item-by-item historical record](../denmark/README.md) ([中文](../denmark/README.zh-CN.md)) · [LST-1 bow photographs](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-l/lst1.htm)
 

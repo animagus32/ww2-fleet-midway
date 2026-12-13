@@ -4,6 +4,7 @@
     "park": "runtime/fleet/park.glb",
     "crew": "runtime/fleet/crew.glb",
     "lookout": "runtime/fleet/lookout.glb",
+    "lookout_distance": "runtime/fleet/exhibit/lookout-distance.glb",
     "sub": "runtime/fleet/sub.glb",
     "haruna": "runtime/fleet/haruna.glb",
     "wildcat": "runtime/fleet/wildcat.glb",
@@ -160,6 +161,7 @@
     "grain": "runtime/fleet/exhibit/surfaceFinish-grain.png"
   },
   "airWear": "runtime/fleet/exhibit/airWear.png",
+  "airWearModels": ["park", "yorktown"],
   "maps": {
     "windSea": "runtime/fleet/wind-sea.webp",
     "sky": "runtime/fleet/sky.webp",
@@ -168,11 +170,6 @@
   "shipWash": "runtime/fleet/exhibit/shipWash.png",
   "breakerRibbons": "runtime/fleet/exhibit/breakerRibbons.png",
   "airframeDetails": {
-    "wildcat": "runtime/fleet/exhibit/airframe-details/wildcat.glb",
-    "dauntless": "runtime/fleet/exhibit/airframe-details/dauntless.glb",
-    "zero": "runtime/fleet/exhibit/airframe-details/zero.glb",
-    "val": "runtime/fleet/exhibit/airframe-details/val.glb",
-    "devastator": "runtime/fleet/exhibit/airframe-details/devastator.glb",
     "park": "runtime/fleet/exhibit/airframe-details/park.glb",
     "yorktown": "runtime/fleet/exhibit/airframe-details/yorktown.glb"
   },
@@ -182,17 +179,12 @@
   },
   "articulation": {
     "arashi": "runtime/fleet/exhibit/articulation/arashi.glb",
-    "dauntless": "runtime/fleet/exhibit/articulation/dauntless.glb",
-    "devastator": "runtime/fleet/exhibit/articulation/devastator.glb",
     "hammann": "runtime/fleet/exhibit/articulation/hammann.glb",
     "haruna": "runtime/fleet/exhibit/articulation/haruna.glb",
     "northampton": "runtime/fleet/exhibit/articulation/northampton.glb",
     "nowaki": "runtime/fleet/exhibit/articulation/nowaki.glb",
     "ship": "runtime/fleet/exhibit/articulation/ship.glb",
     "sub": "runtime/fleet/exhibit/articulation/sub.glb",
-    "val": "runtime/fleet/exhibit/articulation/val.glb",
-    "wildcat": "runtime/fleet/exhibit/articulation/wildcat.glb",
-    "yorktown": "runtime/fleet/exhibit/articulation/yorktown.glb",
-    "zero": "runtime/fleet/exhibit/articulation/zero.glb"
+    "yorktown": "runtime/fleet/exhibit/articulation/yorktown.glb"
   }
 }

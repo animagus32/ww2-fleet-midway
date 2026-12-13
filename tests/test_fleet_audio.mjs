@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {aircraftDoppler, hullDamageSounds, visitFleetCues, soundPosition} from '../lib/fleet-audio.mjs';
 import {SHIP_SINK_TIME, shipDamageAt} from '../lib/fleet-damage.mjs';
+import {buildFleetSamples} from '../lib/fleet-sound-bank.mjs';
 import {createExchange, exchangeFrame} from '../lib/fleet-effects.mjs';
 import {defaultLayout, startGame} from '../lib/fleet-game.mjs';
 
@@ -129,4 +130,58 @@ test('a burst shows a confirmed impact only when the burst has finished arriving
     assert.equal(exchangeFrame(burst,firstRound).impact,0);
     assert.ok(exchangeFrame(burst,arrival).impact>0);
     assert.equal(exchangeFrame({...burst,outcome:'pending'},arrival).impact,0);
+});
+
+test('submarine leaks follow the visible breach, including the bubble tail after sinking', () => {
+    const ship = {...unit('sub'),damage:{marks:[{times:[1]}, {shell:true,times:[4,7]}],listAt:9,sinkAt:11}};
+    const point = {x:ship.x+.2,y:ship.y,z:.03};
+    const leak = {point,exposure:0,airLeak:.75,submergedLeak:.25};
+    const sounds = time => hullDamageSounds(ship,time,leak);
+    assert.deepEqual(sounds(3.99),[]);
+    const mixed = sounds(4);
+    assert.deepEqual(mixed,[
+        {kind:'subHiss',amount:.12*.75,point,offset:-4},
+        {kind:'subBubbles',amount:.24*.25,point,offset:-4},
+    ]);
+    assert.deepEqual(sounds(7.5),mixed);
+    assert.deepEqual(sounds(9),mixed);
+    const below = 11+SHIP_SINK_TIME;
+    assert.deepEqual(sounds(below),[mixed[1]]);
+    assert.deepEqual(sounds(below+2.5),[]);
+    assert.deepEqual(sounds(4),mixed);
+    assert.deepEqual(hullDamageSounds({...ship,model:'hammann'},4,leak),[]);
+});
+
+test('chart leak audio uses only past shell marks, fades between hits and stops after surfacing bubbles', () => {
+    const ship = {...unit('sub'),damage:{marks:[{shell:true,times:[4,8]}],listAt:10,sinkAt:15}};
+    const sounds = time => hullDamageSounds(ship,time);
+    const [fresh] = sounds(4);
+    assert.equal(fresh.kind,'subHiss');
+    assert.ok(fresh.amount>0 && fresh.amount<.12);
+    assert.ok(sounds(7.99)[0].amount<fresh.amount*.15);
+    assert.deepEqual(sounds(8),[fresh]);
+    const end = 15+SHIP_SINK_TIME;
+    const [wet] = sounds(end);
+    assert.equal(wet.kind,'subBubbles');
+    assert.ok(wet.amount>0 && wet.amount<.24);
+    assert.ok(!sounds(end-.1).some(cue=>cue.kind==='fire' || cue.kind==='subHiss'));
+    const [tail] = sounds(end+1.5);
+    assert.ok(tail.amount>0 && tail.amount<wet.amount);
+    assert.deepEqual(sounds(end+2.5),[]);
+    assert.deepEqual(sounds(3.9),[]);
+});
+
+test('submarine sounds are distinct, repeatable synthesized loops without clipped samples', () => {
+    const ctx = {createBuffer(channels,length,rate) {
+        const pcm = new Float32Array(length);
+        return {getChannelData:()=>pcm,duration:length/rate};
+    }};
+    const names = ['subHiss','subBubbles'];
+    const samples = buildFleetSamples(ctx,names), replay = buildFleetSamples(ctx,names);
+    for (const name of names) {
+        const data = samples[name].getChannelData(0);
+        assert.deepEqual(data,replay[name].getChannelData(0));
+        assert.ok(data.some(v=>Math.abs(v)>.1) && data.every(v=>Math.abs(v)<1));
+    }
+    assert.notDeepEqual(samples.subHiss.getChannelData(0),samples.subBubbles.getChannelData(0));
 });

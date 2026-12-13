@@ -1,3 +1,4 @@
+import {mockImages} from './fleet-images.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -12,16 +13,6 @@ async function template(key) {
   const data = await readFile(new URL('../runtime/fleet/'+key+'.glb',import.meta.url));
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   return (await loader.parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')).scene;
-}
-
-function mockImages(t) {
-  // The GLTF loader only needs image dimensions when reading the textured carrier in Node.
-  const globals = {self:globalThis, createImageBitmap:async () => ({width:1,height:1,close(){}})};
-  for (const [name,value] of Object.entries(globals)) {
-    const previous = Object.getOwnPropertyDescriptor(globalThis,name);
-    Object.defineProperty(globalThis,name,{configurable:true,value});
-    t.after(() => previous ? Object.defineProperty(globalThis,name,previous) : delete globalThis[name]);
-  }
 }
 
 test('formation watch batches retain every face, its material and its position when zooming', async t => {
@@ -61,6 +52,34 @@ test('formation watch batches retain every face, its material and its position w
   assert.equal(escort.getObjectByName(focus.name).geometry,low.geometry);
   assert.deepEqual(focus.instanceMatrix.array,matrices);
   assert.equal(carrier.userData.updateWatchDetail(lens,740),false);
+
+  // US watch stations share the reduced portraits but have no merged kit.
+  const hammann=new Group();
+  addWatch(hammann,'hammann',watch,watchRoster.hammann,portraits,distant);
+  const sailor=hammann.getObjectByName(focus.name);
+  lens.position.z=400;lens.updateMatrixWorld(true);
+  assert.equal(hammann.userData.updateWatchDetail(lens,740),true);
+  assert.equal(sailor.geometry,low.geometry);
+  const post=watchRoster.hammann[0];
+  lens.position.set(post.x,post.z+1.5,-post.y+1);lens.updateMatrixWorld(true);
+  assert.equal(hammann.userData.updateWatchDetail(lens,740),true);
+  assert.equal(sailor.geometry,full.geometry);
+});
+
+test('the distant lookout keeps its deck contact and outline without loading portrait textures', async t=>{
+  mockImages(t);
+  const {Box3}=await import('../runtime/vendor/fleet-three.mjs');
+  const [full,far]=await Promise.all(['lookout','exhibit/lookout-distance'].map(template));
+  const box=model=>new Box3().setFromObject(model,true);
+  const source=box(full),distant=box(far);
+  assert.ok(source.min.distanceTo(distant.min)<.012&&source.max.distanceTo(distant.max)<.012);
+  let count=0;
+  far.traverse(n=>{
+    if(!n.isMesh)return;
+    assert.ok(!n.material.map&&n.geometry.attributes.color);
+    count+=n.geometry.index.count/3;
+  });
+  assert.ok(count>0&&count<10000);
 });
 
 test('the game Yorktown strips both layers of the exhibit deck park from its own copy', async t => {
@@ -141,7 +160,8 @@ test('exhibit guns can be picked at their moving barrels and reproduce the pose 
   }
 });
 
-test('stopping the propeller restores opaque blades without changing other instances', async () => {
+test('stopping the propeller restores opaque blades without changing other instances', async t => {
+  mockImages(t);
   const aircraft = await template('devastator');
   const running = aircraft.clone(true), stopped = aircraft.clone(true);
   const turn = bindAirDrive(stopped);

@@ -1,26 +1,26 @@
 {
   "core_repo": "ww2-fleet-core",
-  "core_version": "963a9d3b18f3304048e56e1fd21dfba096a7931a",
+  "core_version": "54110c75ebb0125f30b1cbba3ed37cf72306985a",
   "files": {
     "lib/exhibit-parts.mjs": {
       "sha256": "98bc3fd27cbf87d10df45758712da512042c951400d819ccc571c2b13b721ca7",
       "bytes": 5707
     },
     "lib/fleet-assets.mjs": {
-      "sha256": "090668fc3a6735d38c64c7ba64f3720c26b0ef50855d3d86fb88d5a97ee6263b",
-      "bytes": 5562
+      "sha256": "7de5eff47e5c7073b96423b983635dd231dbf24b668bdd8d02cbd3f0cd498d1f",
+      "bytes": 7828
     },
     "lib/fleet-bow-spray.mjs": {
       "sha256": "d6697f49b8795fa89d214e6cd6a4dfcb49f96dff4e710f79af223f3161ab68c2",
       "bytes": 1778
     },
     "lib/fleet-damage.mjs": {
-      "sha256": "c2412c6266ea261025f36988078a15096288324a5a056e468fdc85d19cdd8984",
-      "bytes": 2204
+      "sha256": "89b378a032dbd7a1baad796e1bed2740e1a1c2d5ec57d6df2d533a19f12a45ac",
+      "bytes": 4648
     },
     "lib/fleet-exhibit/air_wear.js": {
-      "sha256": "e0f77c355b4a4a69cb0f8d3db7e7226767adb884305077ee952c8832904503f9",
-      "bytes": 8920
+      "sha256": "b495c6b9bc08acddd3f78ba6264f34b9581128ff6101d74e1bf2cb1354b94bbe",
+      "bytes": 9030
     },
     "lib/fleet-exhibit/exhaust.js": {
       "sha256": "d39f646a8846034c07a3cf77e084a2fbd1174690fed6a6c3c90d7997d19107eb",
@@ -43,16 +43,20 @@
       "bytes": 2199
     },
     "lib/fleet-exhibit/sbd_badge.js": {
-      "sha256": "c03e80811003df12795e0feb1e02e4bff1873a49ccd46a81a4af31c51ea94e4e",
-      "bytes": 9405
+      "sha256": "1cdb5469a52949e329dd1bd8bec465afc901589f19a8af94121aeb13ba4d8028",
+      "bytes": 9444
     },
     "lib/fleet-exhibit/surface.js": {
-      "sha256": "b7f22a23c924a746779145f4028a477679b709763bd6ca9a7eb5421663206b11",
-      "bytes": 8991
+      "sha256": "e309fcaac85468eac8263e4f456a97bb15d55d40eb949c235c80f4916b5546f1",
+      "bytes": 12199
     },
     "lib/fleet-gun-cues.mjs": {
-      "sha256": "b448c157497552970408814015cb0e65350639d3a29a3ba76731f00e22759604",
-      "bytes": 1915
+      "sha256": "58dca10f6183c85031f34f642234137d5e90ff61fe612aaa8cab364ce21861bf",
+      "bytes": 1837
+    },
+    "lib/fleet-gun-timing.mjs": {
+      "sha256": "aec7b3cd10256df829e338e24a87ddc1a824d10c116af54fe62e87a1ee4e66d9",
+      "bytes": 282
     },
     "lib/fleet-models.mjs": {
       "sha256": "bffba291c97d2b2aec4a2a2d5c9bcca60953f98bd1f920b865a785c05e68f920",
@@ -63,20 +67,20 @@
       "bytes": 12878
     },
     "lib/fleet-ocean.mjs": {
-      "sha256": "0fd44ab7fc4751baff5584d0813967870e238328e866915dd41f9b9a08cd9a9f",
-      "bytes": 30374
+      "sha256": "60da22913ea4b3def03cf2de016f1b54ff3fe6606d66745c5e3a0ef3d033de5c",
+      "bytes": 31708
     },
     "lib/fleet-sound-bank.mjs": {
-      "sha256": "b8586e07004f35561da32da44f452550d79c1d222e08639f4a19f098cf2495f5",
-      "bytes": 7487
+      "sha256": "8afa0d495c6e5a08dd48e6078d039920ac420779c659ba2d72f8190944a03cca",
+      "bytes": 8908
     },
     "lib/i18n/bind.js": {
       "sha256": "6fc445d20aa88c21c39efc46f177c79bdec73df8260b68da2d0c2666d64e1123",
       "bytes": 5805
     },
     "lib/i18n/en.mjs": {
-      "sha256": "65c5b1e4ba83ef5bdecb8733c927ad4feef8d0f228d9db812162ef65d651aae8",
-      "bytes": 116411
+      "sha256": "3d7613495372bc8184bd83189f5e5683ff7ac7b21200201235a2e0aaa2fbdf6f",
+      "bytes": 145528
     },
     "lib/i18n/language.css": {
       "sha256": "4c5f45e8df29c8a526ac971f68ba3015c0d04278ad70b06d25d0ab603e825a44",
@@ -87,8 +91,8 @@
       "bytes": 100
     },
     "lib/i18n/translate.mjs": {
-      "sha256": "12cdfd4a25650dd9483d8149ff662846269cbebe126cda171ce2ce920cb3758e",
-      "bytes": 6560
+      "sha256": "130a61cfa09cef684ed75466bed3136091f8e2d7e563f0a4f7886d19b9e6b361",
+      "bytes": 7939
     },
     "runtime/vendor/fleet-three.mjs": {
       "sha256": "6b57e193d56191976114d608e3d0f41c04fe4ed59c513042e3b578d7cf19f6a6",
@@ -107,8 +111,8 @@
       "bytes": 1081
     },
     "tools/export_core.py": {
-      "sha256": "cd0ff2b74c6470e5470ebce47f01d6513c28c99bc33c0a3fd7b1651de85eb409",
-      "bytes": 5088
+      "sha256": "76e10c0a4f6807d33dea509aa466c2aa52ffbce7bc328766b63fbfcd41d461f2",
+      "bytes": 5459
     }
   }
 }

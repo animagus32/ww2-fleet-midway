@@ -2,6 +2,8 @@
 
 **English** | [中文](aircraft-reference-refit.zh-CN.md)
 
+The aircraft details below document an earlier edition. All five current Midway web aircraft use the [Sketchfab build](../akagi/README.md) with moving parts embedded in each model.
+
 These two revisions cover the A6M2 Model 21 and the SBD-3 of June 1942. The single-aircraft exhibit, the aircraft parked on the carrier decks and the aircraft after launch all use the same set of appearance references.
 
 ### Zero Model 21 wing root
