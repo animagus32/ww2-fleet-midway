@@ -1,0 +1,13 @@
+{
+  "ship":[
+    {"name":"Akagi naval ensign","anchor":[-5.70,14.55,35.88],"size":[2.65,1.62],"phase":0.12,"style":"akagi","source":"14 • Mast","edge":[0,0]},
+    {"name":"Upper signal hoist","anchor":[-6.1522,17.1885,32.691],"size":[1.76,0.70],"phase":0.57,"style":"red signal","source":"Signal halyard •","edge":[-0.39016,-0.13934]},
+    {"name":"Lower signal hoist","anchor":[-6.6282,17.0185,31.471],"size":[1.76,0.70],"phase":1.06,"style":"blue signal","source":"Signal halyard •","edge":[-0.39016,-0.13934]}
+  ],
+  "arashi":[{"name":"Arashi naval ensign","anchor":[-21.30,0,15.25],"size":[2.18,1.18],"phase":0.66,"style":"rays","source":"ensign and halyards","edge":[0,0]}],
+  "nowaki":[{"name":"Nowaki naval ensign","anchor":[-21.30,0,15.25],"size":[2.18,1.18],"phase":1.37,"style":"rays","source":"ensign and halyards","edge":[0,0]}],
+  "northampton":[{"name":"Northampton national ensign","anchor":[-34.70,0,28.20],"size":[2.18,1.18],"phase":2.74,"style":"48 stars","source":"ensign and halyards","edge":[0,0]}],
+  "hammann":[{"name":"Hammann national ensign","anchor":[-21.30,0,13.10],"size":[2.18,1.18],"phase":4.11,"style":"48 stars","source":"ensign and halyards","edge":[0,0]}],
+  "yorktown":[{"name":"Yorktown national ensign","anchor":[-5.455,-11.50,40.38],"size":[2.05,1.06],"phase":2.18,"style":"48 stars","source":"1942 starboard island","edge":[0.016,0]}],
+  "haruna":[{"name":"Haruna stern naval ensign","anchor":[-109.08,0,10.32],"size":[2.94,1.72],"phase":1.90,"style":"rays","source":null,"edge":[0.046,0]}]
+}
