@@ -3,42 +3,87 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title data-en="二战舰队 · 中途岛">二战舰队 · 中途岛</title>
-    <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="lib/i18n/language.css">
-    <style>
-        main{max-width:52rem;margin:auto;padding:clamp(24px,6vw,64px) 20px;color:#23302e;background:#f7f5ee}
-        nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:14px;margin-top:24px}
-        nav a{display:block;padding:18px;color:inherit;text-decoration:none;border:1px solid #acb3a9;background:#faf8f1}
-        nav a:hover,nav a:focus-visible{background:#e4e4d7}
-        nav strong,nav span{display:block}
-        nav span{font-size:.9rem;margin-top:.35rem;color:#435755}
-        p.lead{margin:18px 0 0;line-height:1.7;color:#3c4c4a}
-        p.back{margin-top:34px;font-size:.9rem}
-        p.back a{color:#2c4a46}
-        h2{margin:38px 0 0;font-size:1.1rem}
-        ul.repos{margin:12px 0 0;padding-left:1.1rem;line-height:1.9}
-        ul.repos a{color:#2c4a46}
-    </style>
+    <title data-en="WWII Fleets · Midway">二战舰队 · 中途岛</title>
+    <meta name="description" content="1942 年 6 月，赤城号与约克城号在太平洋相遇。指挥一场航母对决，或登上甲板观看舰载机起飞。">
+    <meta name="theme-color" content="#111516">
+    <link rel="icon" href="runtime/home/mark.svg">
+    <link rel="stylesheet" href="lib/home.css">
     <script defer src="lib/i18n/bind.js" data-language-page></script>
+    <script defer src="lib/home.js"></script>
 </head>
-<body>
+<body class="sea">
+    <header class="mast">
+        <div class="frame">
+            <a class="brand" href="https://animagus32.github.io/ww2-fleet-core/">
+                <img alt="" width="59" height="36" src="runtime/home/mark.svg">
+                <span data-en="WWII Fleets">二战舰队</span>
+            </a>
+            <nav id="navigation" aria-label="主要导航" data-en-aria-label="Main navigation">
+                <a href="https://animagus32.github.io/ww2-fleet-core/" data-en="Overview">舰队总览</a>
+                <a href="index.html" aria-current="page" data-en="Midway">中途岛</a>
+                <a href="https://animagus32.github.io/ww2-fleet-denmark/" data-en="Denmark Strait">丹麦海峡</a>
+                <a href="https://animagus32.github.io/ww2-fleet-yamato/" data-en="Yamato">大和号</a>
+                <a class="other-site" href="https://animagus32.github.io/ww2-tank-battle/" data-en="Tank Battle">坦克大战</a>
+            </nav>
+            <div class="tools">
+                <a class="switch-site" href="https://animagus32.github.io/ww2-tank-battle/">
+                    <span data-en="Tank Battle">坦克大战</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <button class="language" type="button" data-language-switch lang="en" aria-label="Switch to English" hidden>English</button>
+                <button class="toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="导航菜单" data-en-aria-label="Navigation menu" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
     <main>
-        <div class="home-heading"><h1 data-en="WWII Fleets · Midway">二战舰队 · 中途岛</h1><button type="button" class="language-switch" data-language-switch lang="en" aria-label="Switch to English" hidden>English</button></div>
-        <p class="lead" data-en="Midway, June 1942: a three-dimensional exhibit of Akagi and Yorktown, carrier aircraft and flight deck operations, plus a replayable single-player fleet duel.">1942 年 6 月中途岛：赤城号与约克城号三维展览、舰载机与甲板作业展示，以及可回放的单人舰队对决。</p>
-        <nav aria-label="页面" data-en-aria-label="Pages">
-            <a href="midway-fleet.html"><strong data-en="Midway Fleet Exhibit">中途岛舰队展览</strong><span data-en="Ships, carrier aircraft and flight deck operations">赤城号、约克城号、舰载机与甲板作业</span></a>
-            <a href="fleet.html"><strong data-en="Fleet Duel">舰队对决</strong><span data-en="Deploy units, watch the battle and follow them in 3D">在海图上布阵、交战并三维跟拍</span></a>
-        </nav>
-        <h2 data-en="Modelling notes">建模说明</h2>
-        <ul class="repos">
-            <li><a href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/README.md">Midway · Akagi modelling notes</a> · <a href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/README.zh-CN.md">中文</a></li>
-<li><a href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/carrier-reference-refit.md">Midway · carrier detail revisions</a> · <a href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/carrier-reference-refit.zh-CN.md">中文</a></li>
-<li><a href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/aircraft-reference-refit.md">Midway · aircraft detail revisions</a> · <a href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/aircraft-reference-refit.zh-CN.md">中文</a></li>
-<li><a href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/fleet-detail-refit/historical-review.md">Midway · fleet detail and historical review</a> · <a href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/fleet-detail-refit/historical-review.zh-CN.md">中文</a></li>
-<li><a href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/articulation/README.md">Articulation (moving parts) modelling notes</a> · <a href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/articulation/README.zh-CN.md">中文</a></li>
-        </ul>
-        <p class="back"><a href="https://animagus32.github.io/ww2-fleet-core/" data-en="← All WWII Fleets scenes">← 二战舰队全部场景</a></p>
+        <section class="feature" aria-labelledby="headline">
+            <div class="art"><img src="runtime/home/atoll.webp" alt="" fetchpriority="high"></div>
+            <div class="frame">
+                <h1 id="headline" data-en="Midway">中途岛海战</h1>
+                <p data-en="June 1942. Take command at Midway or step aboard Akagi and Yorktown to watch flight deck operations.">1942 年 6 月，赤城号与约克城号在太平洋相遇。指挥一场航母对决，或登上甲板观看舰载机起飞。</p>
+                <div class="actions">
+                    <a class="primary" href="fleet.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg>
+                        <span data-en="Play Fleet Duel">开始对决</span>
+                    </a>
+                    <a class="secondary" href="midway-fleet.html"><span data-en="Fleet exhibit">舰队展览</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+                </div>
+            </div>
+        </section>
+        <section class="collection frame" aria-labelledby="more">
+            <div class="section-head">
+                <h2 id="more" data-en="More scenes">更多场景</h2>
+                <a class="download" href="https://github.com/animagus32/ww2-fleet-midway/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg><span data-en="Downloads">离线下载</span></a>
+            </div>
+            <div class="destinations">
+                <a class="scene" href="https://animagus32.github.io/ww2-fleet-denmark/"><img src="runtime/home/sea/hood.webp" alt=""><div><h3 data-en="Denmark Strait">丹麦海峡</h3><p data-en="Battle replay and ship exhibit">交战回放与参战舰艇展览</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+                <a class="scene" href="https://animagus32.github.io/ww2-fleet-yamato/"><img src="runtime/home/sea/yamato.webp" alt=""><div><h3 data-en="Yamato">大和号</h3><p data-en="Ship tour and side-by-side comparison">单舰展览与双舰对照</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+                <a class="scene" href="https://animagus32.github.io/ww2-tank-battle/"><img src="runtime/home/sea/orchard.webp" alt=""><div><h3 data-en="Tank Battle">坦克大战</h3><p data-en="Orchard Defense and Suzhou Creek">果园防线与苏州河争夺战</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+            </div>
+        </section>
     </main>
+    <footer>
+        <div class="frame">
+            <div class="foot-links">
+                <a href="https://animagus32.github.io/ww2-tank-battle/" data-en="Tank Battle">坦克大战</a>
+                <a class="source" href="https://github.com/animagus32/ww2-fleet-midway">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+                    GitHub
+                </a>
+            </div>
+            <details>
+                <summary data-en="Models and sources">建模与资料</summary>
+                <ul>
+                    <li><a lang="zh-CN" href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/README.zh-CN.md">中途岛 · 赤城号建模说明</a><a lang="en" href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/README.md">Midway · Akagi modelling notes</a></li>
+                    <li><a lang="zh-CN" href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/carrier-reference-refit.zh-CN.md">中途岛 · 航母细节修订</a><a lang="en" href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/carrier-reference-refit.md">Midway · carrier detail revisions</a></li>
+                    <li><a lang="zh-CN" href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/aircraft-reference-refit.zh-CN.md">中途岛 · 舰载机细节修订</a><a lang="en" href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/aircraft-reference-refit.md">Midway · aircraft detail revisions</a></li>
+                    <li><a lang="zh-CN" href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/fleet-detail-refit/historical-review.zh-CN.md">中途岛 · 舰队细节与史料复核</a><a lang="en" href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/akagi/fleet-detail-refit/historical-review.md">Midway · fleet detail and historical review</a></li>
+                    <li><a lang="zh-CN" href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/articulation/README.zh-CN.md">活动件（可动部位）建模说明</a><a lang="en" href="https://github.com/animagus32/ww2-fleet-midway/blob/main/tools/blender/articulation/README.md">Articulation (moving parts) modelling notes</a></li>
+                </ul>
+            </details>
+        </div>
+    </footer>
 </body>
 </html>
